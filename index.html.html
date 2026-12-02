@@ -1,0 +1,2711 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Deutsch A1.1 – Hello Kitty Kawaii Studio 🎀</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;700;800;900&family=Quicksand:wght@500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    body {
+      font-family: 'Nunito', 'Quicksand', sans-serif;
+      background-color: #FFF0F5;
+      background-image:
+        radial-gradient(#FFB6C1 2px, transparent 2px),
+        radial-gradient(#f9a8d4 1.5px, #FFF0F5 1.5px);
+      background-size: 36px 36px;
+      background-position: 0 0, 18px 18px;
+      color: #831843;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    /* Kawaii Candy Ribbon Top Bar */
+    .kitty-stripe-bar {
+      background: repeating-linear-gradient(
+        -45deg,
+        #E91E63,
+        #E91E63 10px,
+        #FFB6C1 10px,
+        #FFB6C1 20px
+      );
+    }
+
+    /* 3D Flashcard Flip */
+    .perspective-1000 {
+      perspective: 1200px;
+    }
+    .transform-style-3d {
+      transform-style: preserve-3d;
+      transition: transform 0.65s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+    .rotate-y-180 {
+      transform: rotateY(180deg);
+    }
+    .backface-hidden {
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+    }
+
+    /* Pastel Gender Themes */
+    .theme-der {
+      --g-bg: #e0f2fe;
+      --g-border: #38bdf8;
+      --g-badge-bg: #0284c7;
+      --g-badge-text: #ffffff;
+      --g-text: #0369a1;
+      --g-soft: #bae6fd;
+    }
+    .theme-die {
+      --g-bg: #fce7f3;
+      --g-border: #FF69B4;
+      --g-badge-bg: #E91E63;
+      --g-badge-text: #ffffff;
+      --g-text: #be185d;
+      --g-soft: #fbcfe8;
+    }
+    .theme-das {
+      --g-bg: #dcfce7;
+      --g-border: #4ade80;
+      --g-badge-bg: #16a34a;
+      --g-badge-text: #ffffff;
+      --g-text: #15803d;
+      --g-soft: #bbf7d0;
+    }
+
+    .gender-card {
+      background-color: var(--g-bg);
+      border-color: var(--g-border);
+    }
+    .gender-badge {
+      background-color: var(--g-badge-bg);
+      color: var(--g-badge-text);
+    }
+    .gender-text {
+      color: var(--g-text);
+    }
+    .gender-soft {
+      background-color: var(--g-soft);
+    }
+
+    /* Animations */
+    @keyframes kittyFloat {
+      0%, 100% { transform: translateY(0) rotate(0deg); }
+      50% { transform: translateY(-4px) rotate(1.5deg); }
+    }
+    .animate-kitty-float {
+      animation: kittyFloat 2.8s ease-in-out infinite;
+    }
+
+    @keyframes floatUpFade {
+      0% { opacity: 1; transform: translateY(0) scale(0.75); }
+      100% { opacity: 0; transform: translateY(-90px) scale(1.3); }
+    }
+    .floating-kawaii {
+      position: fixed;
+      pointer-events: none;
+      z-index: 70;
+      animation: floatUpFade 1.15s ease-out forwards;
+    }
+
+    @keyframes pulseMic {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(233, 30, 99, 0.55); }
+      50% { box-shadow: 0 0 0 14px rgba(233, 30, 99, 0); }
+    }
+    .mic-recording {
+      animation: pulseMic 1.2s infinite;
+    }
+
+    @keyframes shake {
+      0%, 100% { transform: translateX(0); }
+      25% { transform: translateX(-6px); }
+      75% { transform: translateX(6px); }
+    }
+    .animate-shake {
+      animation: shake 0.35s ease-in-out;
+    }
+
+    /* Swipe Card Touch Optimization */
+    #fcSwipeWrapper {
+      touch-action: pan-y;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+
+    /* Subtle scrollbar */
+    ::-webkit-scrollbar { height: 6px; width: 6px; }
+    ::-webkit-scrollbar-track { background: #FFF0F5; }
+    ::-webkit-scrollbar-thumb { background: #FF69B4; border-radius: 999px; }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- Decorative Kawaii Top Ribbon -->
+  <div class="h-2.5 w-full kitty-stripe-bar"></div>
+
+  <!-- ==================== TOP HEADER & VOICE CONTROLS ==================== -->
+  <header class="bg-white/95 backdrop-blur-md border-b-2 border-pink-200 sticky top-0 z-30 shadow-sm shadow-pink-100">
+    <div class="max-w-6xl mx-auto px-3 sm:px-4 py-2.5 space-y-2">
+
+      <!-- Row 1: Accurate Hello Kitty Mascot, Title, Bow Closet & Add Vocab -->
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <div class="flex items-center gap-2.5 sm:gap-3">
+          <button onclick="openRewardModal()" class="w-14 h-12 rounded-2xl bg-pink-50 hover:bg-pink-100 border-2 border-pink-300 flex items-center justify-center shadow-2xs shrink-0 animate-kitty-float transition active:scale-95" title="Nhấn để mở Tủ Nơ Hello Kitty!">
+            <div id="headerKittyMascot" class="w-13 h-11"></div>
+          </button>
+
+          <div>
+            <div class="flex items-center gap-1.5 flex-wrap">
+              <span class="px-2.5 py-0.5 rounded-full text-[11px] font-black bg-[#E91E63] text-white shadow-2xs">DEUTSCH A1.1</span>
+              <h1 class="text-base sm:text-xl font-black text-pink-950 tracking-tight">Möbel & Wörter im Alltag</h1>
+            </div>
+            <p class="text-[11px] sm:text-xs font-bold text-pink-600">Nghe • Nói • Viết • Luyện Giống cùng Hello Kitty</p>
+          </div>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-1.5 sm:gap-2">
+          <!-- Bow Color Gender Legend -->
+          <div class="hidden xl:flex items-center gap-2 bg-pink-50/90 px-3 py-1.5 rounded-2xl border border-pink-200 text-xs font-extrabold">
+            <span class="text-sky-700">🩵 DER (Đực)</span>
+            <span class="text-pink-300">•</span>
+            <span class="text-pink-700">🩷 DIE (Cái)</span>
+            <span class="text-pink-300">•</span>
+            <span class="text-emerald-700">💚 DAS (Trung)</span>
+          </div>
+
+          <!-- Star Points & Bow Closet Button -->
+          <button onclick="openRewardModal()" class="px-3 py-1.5 rounded-2xl bg-amber-50 hover:bg-amber-100 border border-amber-300 text-amber-900 text-xs font-black flex items-center gap-1.5 shadow-2xs transition active:scale-95" title="Mở Tủ Nơ Hello Kitty">
+            <span>⭐</span>
+            <span id="starCounter">0</span>
+            <span class="hidden sm:inline text-pink-600">| Tủ Nơ</span>
+          </button>
+
+          <!-- Mastered Progress -->
+          <div class="px-2.5 py-1.5 rounded-2xl bg-pink-100 border border-pink-300 text-pink-900 text-xs font-extrabold flex items-center gap-1">
+            <span>Thuộc:</span>
+            <span id="masteredCounter">0/40</span>
+          </div>
+
+          <!-- Add New Vocab Button -->
+          <button onclick="openVocabModal()" class="px-3 py-1.5 sm:py-2 rounded-2xl bg-gradient-to-r from-[#E91E63] to-[#FF69B4] hover:opacity-95 text-white text-xs sm:text-sm font-extrabold shadow-sm shadow-pink-200 transition active:scale-95 flex items-center gap-1">
+            <span>➕</span> Thêm từ
+          </button>
+        </div>
+      </div>
+
+      <!-- Row 2: German Voice Control Bar (Female/Male DE + Voice Select + Speed) -->
+      <div class="bg-pink-50/90 border border-pink-200 rounded-2xl px-2.5 py-2 flex flex-wrap items-center justify-between gap-2 text-xs">
+        <div class="flex flex-wrap items-center gap-1.5 sm:gap-2">
+          <!-- Female / Male Toggle -->
+          <div class="inline-flex rounded-xl bg-white p-0.5 border border-pink-200 shadow-2xs">
+            <button type="button" id="voiceGenderFemale" onclick="setVoiceGender('female')" class="px-2.5 py-1 rounded-lg font-extrabold transition flex items-center gap-1 bg-[#E91E63] text-white">
+              <span>🎀</span> Nữ (DE)
+            </button>
+            <button type="button" id="voiceGenderMale" onclick="setVoiceGender('male')" class="px-2.5 py-1 rounded-lg font-extrabold transition flex items-center gap-1 text-pink-700 hover:bg-pink-50">
+              <span>🎩</span> Nam (DE)
+            </button>
+          </div>
+
+          <!-- Specific German Voice Dropdown -->
+          <select id="voiceSelect" onchange="onVoiceSelectChange()" class="max-w-[140px] sm:max-w-[210px] px-2 py-1.5 rounded-xl bg-white border border-pink-200 text-pink-900 font-bold focus:outline-none focus:ring-2 focus:ring-pink-400">
+            <option value="auto">Tự động (Giọng DE chuẩn)</option>
+          </select>
+
+          <!-- Test Voice -->
+          <button type="button" onclick="testCurrentVoice()" class="px-2.5 py-1.5 rounded-xl bg-white hover:bg-pink-100 text-pink-700 border border-pink-300 font-extrabold flex items-center gap-1 transition active:scale-95">
+            <span>🔊</span> Nghe thử
+          </button>
+        </div>
+
+        <!-- Speed Controls -->
+        <div class="flex items-center gap-1.5">
+          <span class="hidden sm:inline font-bold text-pink-700">Tốc độ:</span>
+          <div class="inline-flex rounded-xl bg-white p-0.5 border border-pink-200">
+            <button type="button" onclick="setSpeechRate(0.7)" data-rate="0.7" class="rate-btn px-2 py-1 rounded-lg font-extrabold text-pink-700 hover:bg-pink-50 transition">0.7x Chậm</button>
+            <button type="button" onclick="setSpeechRate(0.9)" data-rate="0.9" class="rate-btn px-2 py-1 rounded-lg font-extrabold bg-[#E91E63] text-white transition">0.9x Rõ</button>
+            <button type="button" onclick="setSpeechRate(1.0)" data-rate="1.0" class="rate-btn px-2 py-1 rounded-lg font-extrabold text-pink-700 hover:bg-pink-50 transition">1.0x</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Row 3: ALL 6 NAVIGATION TABS -->
+      <nav class="flex items-center gap-1.5 overflow-x-auto pb-0.5">
+        <button onclick="switchTab('flashcard')" id="tab-flashcard" class="tab-btn shrink-0 px-3.5 py-2 rounded-2xl text-xs sm:text-sm font-extrabold transition flex items-center gap-1.5 bg-[#E91E63] text-white shadow-sm">
+          <span>🃏</span> Flashcard 3D
+        </button>
+
+        <button onclick="switchTab('review')" id="tab-review" class="tab-btn shrink-0 px-3.5 py-2 rounded-2xl text-xs sm:text-sm font-extrabold transition flex items-center gap-1.5 bg-rose-100 text-rose-900 border border-rose-300 hover:bg-rose-200">
+          <span>🎀</span> Ôn từ chưa thuộc
+          <span id="navUnlearnedBadge" class="px-2 py-0.5 rounded-full text-[11px] font-black bg-[#E91E63] text-white">0</span>
+        </button>
+
+        <button onclick="switchTab('quiz')" id="tab-quiz" class="tab-btn shrink-0 px-3.5 py-2 rounded-2xl text-xs sm:text-sm font-extrabold transition flex items-center gap-1.5 bg-pink-100/85 text-pink-800 hover:bg-pink-200/80">
+          <span>🎯</span> Luyện Giống
+        </button>
+
+        <button onclick="switchTab('writing')" id="tab-writing" class="tab-btn shrink-0 px-3.5 py-2 rounded-2xl text-xs sm:text-sm font-extrabold transition flex items-center gap-1.5 bg-pink-100/85 text-pink-800 hover:bg-pink-200/80">
+          <span>✍️</span> Luyện Viết
+        </button>
+
+        <button onclick="switchTab('speaking')" id="tab-speaking" class="tab-btn shrink-0 px-3.5 py-2 rounded-2xl text-xs sm:text-sm font-extrabold transition flex items-center gap-1.5 bg-pink-100/85 text-pink-800 hover:bg-pink-200/80">
+          <span>🎤</span> Luyện Nói
+        </button>
+
+        <button onclick="switchTab('grid')" id="tab-grid" class="tab-btn shrink-0 px-3.5 py-2 rounded-2xl text-xs sm:text-sm font-extrabold transition flex items-center gap-1.5 bg-pink-100/85 text-pink-800 hover:bg-pink-200/80">
+          <span>📖</span> Danh sách & Thêm từ (<span id="totalVocabBadge">40</span>)
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- ==================== MAIN WORKSPACE ==================== -->
+  <main class="flex-1 max-w-6xl w-full mx-auto px-3 sm:px-4 py-4 sm:py-6">
+
+    <!-- ==================== TAB 1: 3D FLASHCARD + SWIPE + SHADOWING ==================== -->
+    <section id="view-flashcard" class="space-y-4">
+      <!-- Quick Deck Switcher Pills: All / Unlearned / Mastered -->
+      <div class="bg-white/95 p-2 rounded-3xl border-2 border-pink-200 shadow-sm flex items-center justify-center gap-1.5 sm:gap-2">
+        <button onclick="setQuickDeckMode('all')" id="deckPill-all" class="flex-1 py-2 px-2.5 rounded-2xl text-xs sm:text-sm font-black transition bg-[#E91E63] text-white shadow-2xs">
+          📚 Tất cả (<span id="countPillAll">40</span>)
+        </button>
+        <button onclick="setQuickDeckMode('unlearned')" id="deckPill-unlearned" class="flex-1 py-2 px-2.5 rounded-2xl text-xs sm:text-sm font-black transition bg-rose-50 text-rose-700 hover:bg-rose-100 border border-rose-200">
+          🎀 Chưa thuộc (<span id="countPillUnlearned">0</span>)
+        </button>
+        <button onclick="setQuickDeckMode('mastered')" id="deckPill-mastered" class="flex-1 py-2 px-2.5 rounded-2xl text-xs sm:text-sm font-black transition bg-emerald-50 text-emerald-700 hover:bg-emerald-100 border border-emerald-200">
+          ✅ Đã thuộc (<span id="countPillMastered">0</span>)
+        </button>
+      </div>
+
+      <!-- Filter & Shadowing Bar -->
+      <div class="bg-white/95 p-3 sm:p-3.5 rounded-3xl border-2 border-pink-200 shadow-sm flex flex-wrap items-center justify-between gap-2.5">
+        <div class="flex flex-wrap items-center gap-2">
+          <select id="fcFilter" onchange="applyFlashcardFilter()" class="px-3 py-2 rounded-2xl bg-pink-50 border border-pink-200 text-xs sm:text-sm font-extrabold text-pink-900 focus:outline-none focus:ring-2 focus:ring-pink-400">
+            <option value="all">📚 Tất cả từ vựng (40)</option>
+            <option value="unlearned">🎀 Từ chưa thuộc (0)</option>
+            <option value="mastered">✅ Từ đã thuộc (0)</option>
+            <option value="custom">✨ Từ tôi tự thêm</option>
+            <option value="der">🩵 Chỉ giống đực (DER)</option>
+            <option value="die">🩷 Chỉ giống cái (DIE)</option>
+            <option value="das">💚 Chỉ giống trung (DAS)</option>
+          </select>
+
+          <button onclick="shuffleFlashcards()" class="px-3 py-2 rounded-2xl bg-pink-100 hover:bg-pink-200 text-pink-800 text-xs sm:text-sm font-extrabold transition flex items-center gap-1">
+            <span>🔀</span> Xáo trộn
+          </button>
+
+          <button id="shadowingBtn" onclick="startShadowingMode()" class="px-3 py-2 rounded-2xl bg-rose-100 hover:bg-rose-200 text-rose-800 border border-rose-300 text-xs sm:text-sm font-extrabold transition flex items-center gap-1" title="Đọc chậm -> Đếm ngược 3 giây cho bạn đọc theo -> Đọc lại chuẩn">
+            <span>🎧</span> Shadowing
+          </button>
+        </div>
+
+        <div class="flex items-center gap-2.5">
+          <label class="flex items-center gap-1.5 text-xs font-extrabold text-pink-800 cursor-pointer select-none">
+            <input type="checkbox" id="hintColorToggle" checked onchange="renderFlashcard()" class="w-4 h-4 rounded accent-[#E91E63]" />
+            <span>Viền màu giống</span>
+          </label>
+          <span id="fcProgressText" class="text-xs sm:text-sm font-black text-pink-700 bg-pink-100 border border-pink-200 px-3 py-1 rounded-xl">1 / 40</span>
+        </div>
+      </div>
+
+      <!-- Shadowing Status Banner -->
+      <div id="shadowingBanner" class="hidden bg-gradient-to-r from-[#E91E63] to-[#FF69B4] text-white px-4 py-2.5 rounded-2xl shadow-md flex items-center justify-between text-xs sm:text-sm font-extrabold">
+        <span id="shadowingStatusText">🎧 Đang đọc chậm...</span>
+        <button onclick="stopShadowingMode()" class="px-2.5 py-1 rounded-xl bg-white/20 hover:bg-white/30 text-xs">Dừng</button>
+      </div>
+
+      <!-- Empty / Completion State -->
+      <div id="fcEmptyState" class="hidden bg-white rounded-3xl p-8 text-center border-2 border-pink-200 shadow-sm space-y-3">
+        <div class="w-16 h-14 mx-auto" id="emptyKittySlot"></div>
+        <h3 id="fcEmptyTitle" class="text-lg font-black text-pink-900">Chưa có từ nào trong mục lọc này!</h3>
+        <p id="fcEmptyDesc" class="text-pink-600 text-xs sm:text-sm font-semibold">Bạn có thể quẹt trái các từ chưa nhớ ở danh sách chính để gom vào đây ôn tập nhé.</p>
+        <div class="flex justify-center gap-2">
+          <button onclick="setQuickDeckMode('all')" class="px-4 py-2 rounded-2xl bg-[#E91E63] text-white font-extrabold text-xs sm:text-sm">📚 Quay lại Tất cả từ</button>
+          <button onclick="openVocabModal()" class="px-4 py-2 rounded-2xl bg-pink-100 text-pink-800 font-extrabold text-xs sm:text-sm">➕ Thêm từ mới</button>
+        </div>
+      </div>
+
+      <!-- Flashcard 3D Swipe Stage -->
+      <div id="fcStage" class="max-w-xl mx-auto">
+        <div id="fcSwipeWrapper" class="relative w-full h-[475px] sm:h-[460px] cursor-grab active:cursor-grabbing">
+
+          <!-- Tinder-Style Swipe Overlay Stamps -->
+          <div id="stampLearned" class="pointer-events-none absolute top-7 left-6 z-20 px-4 py-1.5 rounded-2xl border-4 border-emerald-500 bg-white/95 text-emerald-600 font-black text-xl sm:text-2xl tracking-wider uppercase -rotate-12 opacity-0 shadow-lg transition-opacity duration-75">
+            ĐÃ THUỘC ✓
+          </div>
+          <div id="stampUnlearned" class="pointer-events-none absolute top-7 right-6 z-20 px-4 py-1.5 rounded-2xl border-4 border-rose-500 bg-white/95 text-rose-600 font-black text-xl sm:text-2xl tracking-wider uppercase rotate-12 opacity-0 shadow-lg transition-opacity duration-75">
+            CHƯA THUỘC ✗
+          </div>
+
+          <div class="perspective-1000 w-full h-full">
+            <div id="fcInner" class="relative w-full h-full transform-style-3d">
+
+              <!-- FRONT OF CARD -->
+              <div id="fcFront" class="absolute inset-0 backface-hidden bg-white rounded-[2rem] border-4 border-pink-300 shadow-xl shadow-pink-200/50 p-5 sm:p-6 flex flex-col justify-between">
+                <div class="flex items-center justify-between">
+                  <div class="flex items-center gap-1.5">
+                    <span id="fcTopicFront" class="text-xs font-extrabold px-3 py-1 rounded-full bg-pink-100 text-pink-700 border border-pink-200">🎀 Chủ đề</span>
+                    <span id="fcStatusBadgeFront" class="hidden text-xs font-extrabold px-2.5 py-1 rounded-full"></span>
+                  </div>
+                  <div class="w-9 h-8" id="cardCornerKitty"></div>
+                </div>
+
+                <div class="flex flex-col items-center text-center my-auto">
+                  <div id="fcVisualFront" class="w-32 h-32 sm:w-36 sm:h-36 rounded-3xl bg-pink-50/90 border-2 border-pink-100 flex items-center justify-center text-7xl sm:text-8xl shadow-inner mb-4 select-none">
+                    ⚽
+                  </div>
+                  <h2 id="fcViFront" class="text-2xl sm:text-3xl font-black text-pink-950">quả bóng</h2>
+                  <p id="fcEnFront" class="text-base font-bold text-pink-400 mt-1">ball</p>
+                </div>
+
+                <div class="text-center">
+                  <span class="inline-flex items-center gap-1.5 text-xs font-bold text-pink-600 bg-pink-50 border border-pink-200 px-3.5 py-1.5 rounded-full">
+                    <span>👆</span> Chạm lật thẻ • ⬅️ Vuốt trái: Chưa thuộc • Vuốt phải: Đã thuộc ➡️
+                  </span>
+                </div>
+              </div>
+
+              <!-- BACK OF CARD -->
+              <div id="fcBack" class="absolute inset-0 backface-hidden rotate-y-180 rounded-[2rem] border-4 shadow-xl p-5 sm:p-6 flex flex-col justify-between gender-card">
+                <div class="flex items-start justify-between gap-2">
+                  <div class="flex items-center gap-3">
+                    <div id="fcVisualBack" class="w-14 h-14 rounded-2xl bg-white/95 flex items-center justify-center text-3xl shadow-sm shrink-0">
+                      ⚽
+                    </div>
+                    <div>
+                      <div class="flex items-center gap-2 flex-wrap">
+                        <span id="fcArticleBack" class="gender-badge px-2.5 py-0.5 rounded-xl text-sm font-black uppercase tracking-wide">der</span>
+                        <h2 id="fcWordBack" class="text-2xl sm:text-3xl font-black text-slate-900">Ball</h2>
+                      </div>
+                      <p id="fcPluralBack" class="text-xs sm:text-sm font-extrabold gender-text mt-0.5">Số nhiều: die Bälle</p>
+                      <p id="fcPronunBack" class="text-xs font-bold text-slate-500 mt-0.5">🗣️ Phát âm: [bal]</p>
+                    </div>
+                  </div>
+
+                  <button onpointerdown="event.stopPropagation()" onclick="event.stopPropagation(); speakCurrent('word')" class="p-3 rounded-2xl bg-white hover:bg-pink-50 text-pink-700 shadow-sm border border-pink-200 transition active:scale-95 shrink-0" title="Nghe từ vựng và số nhiều">
+                    <span class="text-xl">🔊</span>
+                  </button>
+                </div>
+
+                <!-- Middle: Chunk & Example -->
+                <div class="space-y-2.5 my-auto py-2">
+                  <div class="bg-white/90 rounded-2xl p-3 border border-white shadow-sm flex items-center justify-between gap-2">
+                    <div>
+                      <span class="text-[10px] font-extrabold uppercase tracking-wider text-pink-400 block">🎀 Cụm giao tiếp ngắn</span>
+                      <p id="fcChunkBack" class="text-sm sm:text-base font-extrabold text-slate-800 mt-0.5">einen Ball spielen</p>
+                    </div>
+                    <button onpointerdown="event.stopPropagation()" onclick="event.stopPropagation(); speakCurrent('chunk')" class="px-3 py-1.5 rounded-xl gender-soft gender-text hover:opacity-85 font-extrabold text-xs flex items-center gap-1 transition shrink-0">
+                      <span>🔊</span> Nghe
+                    </button>
+                  </div>
+
+                  <div class="bg-white/90 rounded-2xl p-3 border border-white shadow-sm flex items-start justify-between gap-2">
+                    <div>
+                      <span class="text-[10px] font-extrabold uppercase tracking-wider text-pink-400 block">🍓 Câu ví dụ A1.1</span>
+                      <p id="fcExampleDeBack" class="text-sm sm:text-base font-extrabold text-slate-900 mt-0.5">Der Ball ist rund.</p>
+                      <p id="fcExampleViBack" class="text-xs font-semibold text-slate-500 mt-0.5">Quả bóng hình tròn.</p>
+                    </div>
+                    <button onpointerdown="event.stopPropagation()" onclick="event.stopPropagation(); speakCurrent('example')" class="px-3 py-1.5 rounded-xl gender-soft gender-text hover:opacity-85 font-extrabold text-xs flex items-center gap-1 transition shrink-0 mt-1">
+                      <span>🔊</span> Nghe
+                    </button>
+                  </div>
+                </div>
+
+                <div class="text-center">
+                  <span class="text-xs font-bold text-slate-600">⬅️ Vuốt trái: Chưa thuộc • Chạm lật thẻ • Vuốt phải: Đã thuộc ➡️</span>
+                </div>
+              </div>
+
+            </div>
+          </div>
+        </div>
+
+        <!-- Tinder-Style Swipe Action Buttons + Prev/Next -->
+        <div class="mt-4 space-y-2.5">
+          <div class="grid grid-cols-2 gap-2.5">
+            <button onclick="swipeCardAction('left')" class="py-3.5 px-3 rounded-2xl bg-rose-100 hover:bg-rose-500 text-rose-800 hover:text-white border-2 border-rose-300 font-black text-xs sm:text-sm shadow-sm transition active:scale-95 flex items-center justify-center gap-1.5">
+              <span>❌</span> Chưa thuộc (Vuốt trái)
+            </button>
+            <button onclick="swipeCardAction('right')" class="py-3.5 px-3 rounded-2xl bg-emerald-100 hover:bg-emerald-500 text-emerald-800 hover:text-white border-2 border-emerald-300 font-black text-xs sm:text-sm shadow-sm transition active:scale-95 flex items-center justify-center gap-1.5">
+              <span>✅</span> Đã thuộc (Vuốt phải)
+            </button>
+          </div>
+
+          <div class="flex items-center justify-between gap-2">
+            <button onclick="prevCard()" class="flex-1 py-2.5 px-4 rounded-2xl bg-white border-2 border-pink-200 hover:bg-pink-50 text-pink-800 font-extrabold text-xs sm:text-sm shadow-2xs transition active:scale-95">
+              ← Thẻ trước
+            </button>
+            <button onclick="flipCard()" class="py-2.5 px-4 rounded-2xl bg-pink-100 hover:bg-pink-200 text-pink-800 font-extrabold text-xs sm:text-sm transition active:scale-95">
+              🔄 Lật thẻ
+            </button>
+            <button onclick="nextCard()" class="flex-1 py-2.5 px-4 rounded-2xl bg-white border-2 border-pink-200 hover:bg-pink-50 text-pink-800 font-extrabold text-xs sm:text-sm shadow-2xs transition active:scale-95">
+              Thẻ tiếp →
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 2: DEDICATED "ÔN TỪ CHƯA THUỘC" HUB ==================== -->
+    <section id="view-review" class="hidden space-y-4">
+      <!-- Top Action Banner for Unlearned Words -->
+      <div class="bg-white/95 rounded-[2rem] border-4 border-pink-300 shadow-lg shadow-pink-200/40 p-4 sm:p-6 space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div class="flex items-center gap-3">
+            <div class="w-14 h-12 shrink-0" id="reviewKittyMascot"></div>
+            <div>
+              <h2 class="text-lg sm:text-2xl font-black text-pink-950">🎀 Góc Ôn Tập Từ Chưa Thuộc</h2>
+              <p class="text-xs sm:text-sm font-bold text-pink-600">
+                Tự động gom mọi từ bạn vuốt trái ở Flashcard hoặc làm sai ở Luyện Giống / Viết / Nói!
+              </p>
+            </div>
+          </div>
+
+          <div class="flex items-center gap-2">
+            <span class="px-3.5 py-1.5 rounded-2xl bg-rose-100 border border-rose-300 text-rose-900 font-black text-xs sm:text-sm">
+              Cần ôn: <span id="reviewCountHeader">0</span> từ
+            </span>
+            <button onclick="putAllIntoUnlearned()" class="px-3 py-1.5 rounded-2xl bg-pink-100 hover:bg-pink-200 text-pink-800 border border-pink-300 text-xs font-extrabold transition" title="Đưa toàn bộ 40 từ vào danh sách ôn lại">
+              🔄 Đưa tất cả vào ôn lại
+            </button>
+          </div>
+        </div>
+
+        <!-- 3 Focused Practice Launchers for Unlearned Words Only -->
+        <div id="reviewLaunchers" class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 pt-1">
+          <button onclick="launchUnlearnedFlashcards()" class="py-3.5 px-4 rounded-2xl bg-gradient-to-r from-[#E91E63] to-[#FF69B4] hover:opacity-95 text-white font-black text-xs sm:text-sm shadow-md transition active:scale-95 flex items-center justify-center gap-2">
+            <span>🃏</span> Học lại ngay bằng Flashcard (<span class="reviewBtnCount">0</span>)
+          </button>
+
+          <button onclick="launchUnlearnedQuiz()" class="py-3.5 px-4 rounded-2xl bg-sky-500 hover:bg-sky-600 text-white font-black text-xs sm:text-sm shadow-md transition active:scale-95 flex items-center justify-center gap-2">
+            <span>🎯</span> Luyện giống ngay (<span class="reviewBtnCount">0</span>)
+          </button>
+
+          <button onclick="launchUnlearnedWriting()" class="py-3.5 px-4 rounded-2xl bg-amber-500 hover:bg-amber-600 text-white font-black text-xs sm:text-sm shadow-md transition active:scale-95 flex items-center justify-center gap-2">
+            <span>✍️</span> Luyện viết ngay (<span class="reviewBtnCount">0</span>)
+          </button>
+        </div>
+      </div>
+
+      <!-- Empty State when all unlearned words are cleared -->
+      <div id="reviewEmptyState" class="hidden bg-white rounded-[2rem] border-2 border-pink-200 p-8 text-center space-y-3 shadow-sm">
+        <div class="w-20 h-16 mx-auto" id="reviewEmptyKitty"></div>
+        <h3 class="text-xl font-black text-pink-950">🎉 Tuyệt vời! Bạn không còn từ nào chưa thuộc!</h3>
+        <p class="text-xs sm:text-sm font-bold text-pink-600 max-w-md mx-auto">
+          Danh sách ôn tập hiện đang trống. Khi học Flashcard (vuốt trái) hoặc làm sai câu nào ở các phần luyện tập, từ đó sẽ tự động xuất hiện tại đây để bạn ôn lại.
+        </p>
+        <div class="pt-1 flex justify-center gap-2">
+          <button onclick="switchTab('flashcard')" class="px-5 py-2.5 rounded-2xl bg-[#E91E63] text-white font-extrabold text-xs sm:text-sm shadow-sm">
+            🃏 Về Flashcard học tiếp
+          </button>
+          <button onclick="putAllIntoUnlearned()" class="px-4 py-2.5 rounded-2xl bg-pink-100 text-pink-800 font-extrabold text-xs sm:text-sm">
+            🔄 Ôn lại toàn bộ từ
+          </button>
+        </div>
+      </div>
+
+      <!-- List of Unlearned Words -->
+      <div id="reviewWordsGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5"></div>
+    </section>
+
+    <!-- ==================== TAB 3: GENDER QUIZ GAME ==================== -->
+    <section id="view-quiz" class="hidden max-w-xl mx-auto space-y-4">
+      <div class="bg-white/95 p-3.5 rounded-3xl border-2 border-pink-200 shadow-sm flex flex-wrap items-center justify-between gap-2">
+        <div class="flex items-center gap-2">
+          <select id="quizSourceFilter" onchange="initQuiz()" class="px-3 py-1.5 rounded-2xl bg-pink-50 border border-pink-200 text-xs sm:text-sm font-extrabold text-pink-900">
+            <option value="all">📚 Tất cả từ vựng</option>
+            <option value="unlearned">🎀 Chỉ từ chưa thuộc (0)</option>
+          </select>
+        </div>
+        <div class="flex items-center gap-4 text-xs sm:text-sm font-black">
+          <span class="text-pink-600">Điểm: <span id="quizScore">0</span></span>
+          <span class="text-rose-500">Chuỗi: <span id="quizStreak">0</span> 🎀</span>
+        </div>
+      </div>
+
+      <div id="quizCard" class="bg-white rounded-[2rem] border-4 border-pink-200 shadow-xl shadow-pink-200/40 p-5 sm:p-7 text-center space-y-5 transition-colors">
+        <div class="flex items-center justify-between">
+          <span id="quizTopicBadge" class="text-xs font-extrabold px-3 py-1 rounded-full bg-pink-100 text-pink-700">🎀 Möbel</span>
+          <button onclick="speakQuizWord()" class="px-3 py-1.5 rounded-2xl bg-pink-50 hover:bg-pink-100 text-pink-700 border border-pink-200 text-xs font-extrabold flex items-center gap-1 transition">
+            <span>🔊</span> Nghe danh từ
+          </button>
+        </div>
+
+        <div class="py-1">
+          <div id="quizVisual" class="w-24 h-24 sm:w-28 sm:h-28 mx-auto rounded-3xl bg-pink-50/90 border-2 border-pink-100 flex items-center justify-center text-6xl shadow-inner mb-3">
+            🧊
+          </div>
+          <div class="text-2xl sm:text-3xl font-black text-pink-950 tracking-tight">
+            <span id="quizBlank" class="inline-block min-w-[70px] border-b-4 border-dashed border-pink-400 text-pink-600 px-2">___</span>
+            <span id="quizNoun">Kühlschrank</span>
+          </div>
+          <p id="quizMeaning" class="text-sm sm:text-base font-bold text-pink-500 mt-1.5">tủ lạnh (refrigerator)</p>
+        </div>
+
+        <div class="grid grid-cols-3 gap-2.5 sm:gap-3 pt-1">
+          <button onclick="checkQuizAnswer('der')" class="quiz-choice-btn py-3.5 px-2 rounded-2xl bg-sky-100 hover:bg-sky-500 text-sky-800 hover:text-white border-2 border-sky-400 font-black text-base sm:text-xl shadow-sm transition active:scale-95">
+            🩵 DER
+            <span class="block text-[10px] sm:text-[11px] font-bold opacity-85 mt-0.5">Giống đực</span>
+          </button>
+          <button onclick="checkQuizAnswer('die')" class="quiz-choice-btn py-3.5 px-2 rounded-2xl bg-pink-100 hover:bg-pink-500 text-pink-800 hover:text-white border-2 border-pink-400 font-black text-base sm:text-xl shadow-sm transition active:scale-95">
+            🩷 DIE
+            <span class="block text-[10px] sm:text-[11px] font-bold opacity-85 mt-0.5">Giống cái</span>
+          </button>
+          <button onclick="checkQuizAnswer('das')" class="quiz-choice-btn py-3.5 px-2 rounded-2xl bg-emerald-100 hover:bg-emerald-500 text-emerald-800 hover:text-white border-2 border-emerald-400 font-black text-base sm:text-xl shadow-sm transition active:scale-95">
+            💚 DAS
+            <span class="block text-[10px] sm:text-[11px] font-bold opacity-85 mt-0.5">Giống trung</span>
+          </button>
+        </div>
+
+        <div id="quizFeedback" class="hidden rounded-2xl p-4 text-left space-y-2">
+          <div class="flex items-center justify-between gap-2">
+            <div class="flex items-center gap-2">
+              <div class="w-9 h-8 shrink-0" id="quizFeedbackKitty"></div>
+              <p id="quizFeedbackTitle" class="font-black text-sm sm:text-base"></p>
+            </div>
+            <button onclick="nextQuizQuestion()" class="px-3.5 py-2 rounded-xl bg-[#E91E63] text-white text-xs font-extrabold hover:opacity-95 transition shrink-0">
+              Câu tiếp →
+            </button>
+          </div>
+          <p id="quizFeedbackDetail" class="text-xs sm:text-sm font-semibold"></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 4: WRITING & SPELLING TRAINER ==================== -->
+    <section id="view-writing" class="hidden max-w-xl mx-auto space-y-4">
+      <div class="bg-white/95 p-3.5 rounded-3xl border-2 border-pink-200 shadow-sm flex flex-wrap items-center justify-between gap-2">
+        <div class="flex flex-wrap items-center gap-1.5">
+          <div class="inline-flex rounded-2xl bg-pink-100 p-1">
+            <button id="writeModeArticleBtn" onclick="setWritingSubMode('article_noun')" class="px-2.5 py-1.5 rounded-xl text-xs font-extrabold bg-[#E91E63] text-white transition">
+              ✍️ Gõ Mạo từ + Từ
+            </button>
+            <button id="writeModePluralBtn" onclick="setWritingSubMode('plural')" class="px-2.5 py-1.5 rounded-xl text-xs font-extrabold text-pink-800 hover:bg-pink-200/70 transition">
+              🔢 Số nhiều (Plural)
+            </button>
+          </div>
+          <select id="writeSourceFilter" onchange="loadNextWriteItem()" class="px-2.5 py-1.5 rounded-xl bg-pink-50 border border-pink-200 text-xs font-extrabold text-pink-900">
+            <option value="all">📚 Tất cả</option>
+            <option value="unlearned">🎀 Chưa thuộc</option>
+          </select>
+        </div>
+        <span class="text-xs font-black text-pink-700 bg-pink-50 px-3 py-1 rounded-xl border border-pink-200">
+          Đúng: <span id="writeCorrectCount">0</span>
+        </span>
+      </div>
+
+      <div class="bg-white rounded-[2rem] border-4 border-pink-200 shadow-xl shadow-pink-200/40 p-5 sm:p-7 text-center space-y-4">
+        <div class="flex items-center justify-between">
+          <span id="writeInstructionBadge" class="text-xs font-extrabold px-3 py-1 rounded-full bg-pink-100 text-pink-700">Nghe & gõ đúng mạo từ + chữ hoa</span>
+          <button onclick="speakWriteWord()" class="px-3.5 py-2 rounded-2xl bg-[#E91E63] hover:opacity-95 text-white text-xs font-extrabold flex items-center gap-1.5 shadow-sm transition active:scale-95">
+            <span>🔊</span> Nghe từ
+          </button>
+        </div>
+
+        <div>
+          <div id="writeVisual" class="w-24 h-24 mx-auto rounded-3xl bg-pink-50 border-2 border-pink-100 flex items-center justify-center text-6xl shadow-inner mb-2.5">
+            🪑
+          </div>
+          <h2 id="writePromptTitle" class="text-xl sm:text-2xl font-black text-pink-950">cái ghế</h2>
+          <p id="writePromptSub" class="text-xs sm:text-sm font-bold text-pink-500 mt-0.5">chair</p>
+        </div>
+
+        <form onsubmit="checkWritingAnswer(event)" class="space-y-3">
+          <input type="text" id="writeInput" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" placeholder="Gõ đáp án (vd: der Stuhl)..." class="w-full px-4 py-3.5 rounded-2xl bg-pink-50/70 border-2 border-pink-300 text-center text-lg sm:text-xl font-black text-pink-950 focus:outline-none focus:ring-2 focus:ring-rose-400" />
+
+          <!-- Quick German Special Characters Bar -->
+          <div class="flex items-center justify-center gap-1.5 flex-wrap">
+            <span class="text-[11px] font-bold text-pink-500 mr-1">Ký tự Đức:</span>
+            <button type="button" onclick="insertGermanChar('ä')" class="w-9 h-9 rounded-xl bg-pink-100 hover:bg-pink-200 text-pink-900 font-black text-sm">ä</button>
+            <button type="button" onclick="insertGermanChar('ö')" class="w-9 h-9 rounded-xl bg-pink-100 hover:bg-pink-200 text-pink-900 font-black text-sm">ö</button>
+            <button type="button" onclick="insertGermanChar('ü')" class="w-9 h-9 rounded-xl bg-pink-100 hover:bg-pink-200 text-pink-900 font-black text-sm">ü</button>
+            <button type="button" onclick="insertGermanChar('ß')" class="w-9 h-9 rounded-xl bg-pink-100 hover:bg-pink-200 text-pink-900 font-black text-sm">ß</button>
+            <button type="button" onclick="insertGermanChar('Ä')" class="w-9 h-9 rounded-xl bg-pink-100 hover:bg-pink-200 text-pink-900 font-black text-sm">Ä</button>
+            <button type="button" onclick="insertGermanChar('Ö')" class="w-9 h-9 rounded-xl bg-pink-100 hover:bg-pink-200 text-pink-900 font-black text-sm">Ö</button>
+            <button type="button" onclick="insertGermanChar('Ü')" class="w-9 h-9 rounded-xl bg-pink-100 hover:bg-pink-200 text-pink-900 font-black text-sm">Ü</button>
+          </div>
+
+          <div class="flex gap-2 pt-1">
+            <button type="button" onclick="revealWritingHint()" class="px-4 py-3 rounded-2xl bg-pink-100 hover:bg-pink-200 text-pink-800 font-extrabold text-xs sm:text-sm">💡 Gợi ý</button>
+            <button type="submit" class="flex-1 py-3 px-5 rounded-2xl bg-gradient-to-r from-[#E91E63] to-[#FF69B4] hover:opacity-95 text-white font-black text-sm sm:text-base shadow-md transition active:scale-95">
+              ✓ Kiểm tra đáp án
+            </button>
+          </div>
+        </form>
+
+        <div id="writeFeedback" class="hidden rounded-2xl p-4 text-left space-y-1.5">
+          <div class="flex items-center justify-between gap-2">
+            <p id="writeFeedbackTitle" class="font-black text-sm sm:text-base"></p>
+            <button onclick="loadNextWriteItem()" class="px-3.5 py-1.5 rounded-xl bg-[#E91E63] text-white text-xs font-extrabold">Câu tiếp →</button>
+          </div>
+          <p id="writeFeedbackDetail" class="text-xs sm:text-sm font-semibold"></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 5: SPEAKING PRACTICE (0-100% GRADING) ==================== -->
+    <section id="view-speaking" class="hidden max-w-xl mx-auto space-y-4">
+      <div class="bg-white rounded-[2rem] border-4 border-pink-200 shadow-xl shadow-pink-200/40 p-5 sm:p-7 text-center space-y-5">
+        <div class="flex items-center justify-between gap-2">
+          <span class="text-xs font-extrabold px-3 py-1 rounded-full bg-pink-100 text-pink-700">🎤 Luyện Nói & Chấm Điểm (de-DE)</span>
+          <div class="flex items-center gap-1.5">
+            <span class="text-xs font-black text-amber-800 bg-amber-100 px-2.5 py-1 rounded-full">Đạt: <span id="speakPassCount">0</span></span>
+            <button onclick="loadNextSpeakItem()" class="px-3 py-1.5 rounded-2xl bg-pink-100 hover:bg-pink-200 text-pink-800 text-xs font-extrabold transition active:scale-95">
+              Đổi từ ↻
+            </button>
+          </div>
+        </div>
+
+        <div>
+          <div id="speakVisual" class="w-24 h-24 mx-auto rounded-3xl bg-pink-50 border-2 border-pink-100 flex items-center justify-center text-6xl shadow-inner mb-3">
+            🏠
+          </div>
+          <div class="flex items-center justify-center gap-2">
+            <span id="speakArticleBadge" class="px-3 py-1 rounded-xl bg-emerald-500 text-white text-base font-black uppercase">das</span>
+            <h2 id="speakWordTitle" class="text-2xl sm:text-3xl font-black text-pink-950">Haus</h2>
+          </div>
+          <p id="speakPronunText" class="text-xs sm:text-sm font-bold text-pink-500 mt-1">Phát âm: [haʊ̯s] • ngôi nhà</p>
+        </div>
+
+        <div class="flex flex-col sm:flex-row items-center justify-center gap-3 pt-1">
+          <button onclick="speakCurrentPracticeSample()" class="w-full sm:w-auto px-5 py-3.5 rounded-2xl bg-pink-100 hover:bg-pink-200 text-pink-800 font-extrabold text-sm flex items-center justify-center gap-2 transition active:scale-95">
+            <span>🔊</span> 1. Nghe mẫu trước
+          </button>
+
+          <button id="micRecordBtn" onclick="toggleSpeechRecognition()" class="w-full sm:w-auto px-6 py-3.5 rounded-2xl bg-gradient-to-r from-[#E91E63] to-[#FF69B4] hover:opacity-95 text-white font-black text-sm flex items-center justify-center gap-2 shadow-md transition active:scale-95">
+            <span id="micBtnIcon">🎙️</span> <span id="micBtnLabel">2. Bấm để đọc to</span>
+          </button>
+        </div>
+
+        <!-- Live Transcript Box while Speaking -->
+        <div id="speakLiveBox" class="hidden bg-rose-50 border-2 border-rose-300 rounded-2xl p-3.5 space-y-2">
+          <div class="flex items-center justify-between text-xs font-extrabold text-rose-700">
+            <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-rose-500 animate-ping"></span> Đang nghe bạn nói...</span>
+            <button onclick="stopAndGradeSpeech()" class="px-3 py-1 rounded-xl bg-[#E91E63] text-white font-black text-xs shadow-2xs">
+              ⏹️ Dừng & Chấm điểm
+            </button>
+          </div>
+          <p id="speakLiveTranscript" class="text-base sm:text-lg font-black text-pink-950 italic min-h-[28px]">...</p>
+        </div>
+
+        <!-- Detailed Grading Result Box (0-100%) -->
+        <div id="speakResultBox" class="hidden rounded-2xl p-4 space-y-3 text-left border-2 transition-all">
+          <div class="flex items-center justify-between gap-2">
+            <div>
+              <p class="text-[11px] font-extrabold uppercase tracking-wider opacity-75">Bạn đã đọc:</p>
+              <p id="speakHeardText" class="text-lg sm:text-xl font-black text-slate-900">"das Haus"</p>
+            </div>
+            <div id="speakScoreCircle" class="px-3.5 py-2 rounded-2xl font-black text-lg sm:text-xl text-center shrink-0">
+              100%
+            </div>
+          </div>
+
+          <div id="speakGradeBanner" class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-black">
+            🌟 ĐÚNG CHUẨN (100%) — Tuyệt vời! (+4 ⭐)
+          </div>
+
+          <div id="speakWordBreakdown" class="grid grid-cols-2 gap-2 text-xs"></div>
+
+          <div class="flex justify-end pt-1">
+            <button onclick="loadNextSpeakItem()" class="px-4 py-2 rounded-xl bg-[#E91E63] hover:opacity-95 text-white text-xs font-extrabold transition">
+              Luyện từ tiếp theo →
+            </button>
+          </div>
+        </div>
+
+        <!-- Fallback Self-Assessment Mode -->
+        <div id="speakFallbackBox" class="hidden bg-amber-50 border-2 border-amber-300 rounded-2xl p-4 text-left space-y-3">
+          <p class="text-xs font-extrabold text-amber-900">
+            ⚠️ Trình duyệt/ứng dụng hiện tại chưa hỗ trợ nhận diện giọng nói tự động (bạn nên mở bằng <strong>Google Chrome</strong> hoặc <strong>Safari</strong> để dùng tính năng chấm điểm tự động).
+          </p>
+          <p class="text-xs font-semibold text-amber-800">
+            Trong lúc đó, bạn hãy bấm <strong>"1. Nghe mẫu trước"</strong>, đọc to theo máy rồi tự đánh giá bên dưới nhé:
+          </p>
+          <div class="grid grid-cols-2 gap-2">
+            <button onclick="handleFallbackSelfGrade(false)" class="py-2.5 px-3 rounded-xl bg-rose-100 hover:bg-rose-200 text-rose-900 font-extrabold text-xs">
+              🔄 Cần luyện thêm (Lưu vào Chưa thuộc)
+            </button>
+            <button onclick="handleFallbackSelfGrade(true)" class="py-2.5 px-3 rounded-xl bg-emerald-500 hover:bg-emerald-600 text-white font-extrabold text-xs">
+              ✅ Tôi đã đọc chuẩn (+2 ⭐)
+            </button>
+          </div>
+        </div>
+
+        <p class="text-[11px] font-semibold text-pink-400">
+          Mẹo: Đọc rõ cả mạo từ + danh từ (ví dụ: <strong>"das Haus"</strong>). Nếu phát âm dưới 80%, từ sẽ tự động lưu vào mục <strong>🎀 Ôn từ chưa thuộc</strong>!
+        </p>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 6: GRID LIST & ADD VOCAB VIEW ==================== -->
+    <section id="view-grid" class="hidden space-y-4">
+      <div class="bg-white/95 p-3.5 sm:p-4 rounded-3xl border-2 border-pink-200 shadow-sm space-y-3">
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+          <div class="relative">
+            <span class="absolute left-3.5 top-1/2 -translate-y-1/2 text-pink-400">🔍</span>
+            <input type="text" id="gridSearch" oninput="renderGrid()" placeholder="Tìm tiếng Đức, Việt, Anh..." class="w-full pl-10 pr-4 py-2.5 rounded-2xl bg-pink-50/70 border border-pink-200 text-sm font-bold text-pink-950 placeholder-pink-300 focus:outline-none focus:ring-2 focus:ring-pink-400" />
+          </div>
+
+          <select id="gridTopicFilter" onchange="renderGrid()" class="px-3.5 py-2.5 rounded-2xl bg-pink-50/70 border border-pink-200 text-xs sm:text-sm font-extrabold text-pink-900">
+            <option value="all">Tất cả chủ đề</option>
+            <option value="custom">✨ Từ tôi tự thêm</option>
+          </select>
+
+          <select id="gridStatusFilter" onchange="renderGrid()" class="px-3.5 py-2.5 rounded-2xl bg-pink-50/70 border border-pink-200 text-xs sm:text-sm font-extrabold text-pink-900">
+            <option value="all">Trạng thái: Tất cả</option>
+            <option value="unlearned">🎀 Chưa thuộc</option>
+            <option value="mastered">✅ Đã thuộc</option>
+          </select>
+        </div>
+
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div class="flex flex-wrap gap-1.5">
+            <button onclick="setGridGender('all')" id="gpill-all" class="g-pill px-3 py-1.5 rounded-2xl text-xs font-extrabold bg-[#E91E63] text-white transition">🎀 Tất cả</button>
+            <button onclick="setGridGender('der')" id="gpill-der" class="g-pill px-3 py-1.5 rounded-2xl text-xs font-extrabold bg-sky-100 text-sky-800 border border-sky-300 transition">🩵 DER</button>
+            <button onclick="setGridGender('die')" id="gpill-die" class="g-pill px-3 py-1.5 rounded-2xl text-xs font-extrabold bg-pink-100 text-pink-800 border border-pink-300 transition">🩷 DIE</button>
+            <button onclick="setGridGender('das')" id="gpill-das" class="g-pill px-3 py-1.5 rounded-2xl text-xs font-extrabold bg-emerald-100 text-emerald-800 border border-emerald-300 transition">💚 DAS</button>
+          </div>
+
+          <div class="flex flex-wrap gap-1.5">
+            <button onclick="openVocabModal()" class="px-3 py-1.5 rounded-2xl bg-[#E91E63] hover:opacity-95 text-white text-xs font-extrabold transition">
+              ➕ Thêm từ mới
+            </button>
+            <button onclick="openBulkImportModal()" class="px-3 py-1.5 rounded-2xl bg-amber-100 hover:bg-amber-200 text-amber-900 border border-amber-300 text-xs font-extrabold transition">
+              📋 Dán từ Sheets
+            </button>
+            <button onclick="exportVocabJSON()" class="px-2.5 py-1.5 rounded-2xl bg-pink-50 hover:bg-pink-100 text-pink-700 border border-pink-200 text-xs font-bold">
+              📤 Xuất JSON
+            </button>
+            <label class="px-2.5 py-1.5 rounded-2xl bg-pink-50 hover:bg-pink-100 text-pink-700 border border-pink-200 text-xs font-bold cursor-pointer">
+              📥 Nhập JSON
+              <input type="file" accept=".json" onchange="importVocabJSON(event)" class="hidden" />
+            </label>
+          </div>
+        </div>
+      </div>
+
+      <div id="vocabGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5"></div>
+    </section>
+
+  </main>
+
+  <footer class="text-center py-4 text-xs font-bold text-pink-500">
+    🎀 Deutsch A1.1 Hello Kitty Studio • Học từ vựng tiếng Đức vui mỗi ngày 🍓
+  </footer>
+
+  <!-- ==================== MODAL 1: ADD / EDIT SINGLE VOCAB ==================== -->
+  <div id="vocabModal" class="fixed inset-0 bg-pink-950/45 backdrop-blur-xs z-50 hidden items-center justify-center p-3 sm:p-4 overflow-y-auto">
+    <div class="bg-white rounded-[2rem] max-w-lg w-full p-5 sm:p-6 shadow-2xl border-4 border-pink-200 my-auto space-y-3.5">
+      <div class="flex items-center justify-between border-b border-pink-100 pb-2.5">
+        <div class="flex items-center gap-2">
+          <div class="w-9 h-8" id="modalKittyIcon"></div>
+          <h2 id="vocabModalTitle" class="text-lg font-black text-pink-950">Thêm từ vựng mới</h2>
+        </div>
+        <button onclick="closeVocabModal()" class="w-8 h-8 rounded-full bg-pink-100 hover:bg-pink-200 text-pink-700 font-black">✕</button>
+      </div>
+
+      <form id="vocabForm" onsubmit="saveVocabForm(event)" class="space-y-3">
+        <input type="hidden" id="editVocabId" value="" />
+
+        <div>
+          <label class="block text-xs font-extrabold text-pink-800 uppercase mb-1">1. Chọn giống (Mạo từ) *</label>
+          <div class="grid grid-cols-3 gap-2">
+            <button type="button" onclick="selectFormArticle('der')" id="formArt-der" class="form-art-btn py-2 px-2 rounded-2xl border-2 border-sky-500 bg-sky-500 text-white font-black text-xs sm:text-sm">🩵 DER (Đực)</button>
+            <button type="button" onclick="selectFormArticle('die')" id="formArt-die" class="form-art-btn py-2 px-2 rounded-2xl border-2 border-pink-200 bg-pink-50 text-pink-700 font-black text-xs sm:text-sm">🩷 DIE (Cái)</button>
+            <button type="button" onclick="selectFormArticle('das')" id="formArt-das" class="form-art-btn py-2 px-2 rounded-2xl border-2 border-emerald-200 bg-emerald-50 text-emerald-700 font-black text-xs sm:text-sm">💚 DAS (Trung)</button>
+          </div>
+          <input type="hidden" id="formArticle" value="der" required />
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+          <div>
+            <label class="block text-xs font-extrabold text-pink-800 mb-1">2. Danh từ tiếng Đức *</label>
+            <div class="flex gap-1.5">
+              <input type="text" id="formWord" required placeholder="vd: Apfel, Tasche..." class="w-full px-3 py-2 rounded-xl bg-pink-50 border border-pink-200 text-sm font-extrabold text-pink-950" />
+              <button type="button" id="aiSuggestBtn" onclick="autoFillWithAI()" class="px-2.5 py-2 rounded-xl bg-amber-100 hover:bg-amber-200 text-amber-900 border border-amber-300 text-xs font-black shrink-0" title="Gợi ý nhanh từ điển">✨ Gợi ý</button>
+            </div>
+          </div>
+          <div>
+            <label class="block text-xs font-extrabold text-pink-800 mb-1">Số nhiều (Plural)</label>
+            <input type="text" id="formPlural" placeholder="vd: die Äpfel" class="w-full px-3 py-2 rounded-xl bg-pink-50 border border-pink-200 text-sm font-bold text-pink-900" />
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+          <div>
+            <label class="block text-xs font-extrabold text-pink-800 mb-1">3. Nghĩa tiếng Việt *</label>
+            <input type="text" id="formVi" required placeholder="vd: quả táo" class="w-full px-3 py-2 rounded-xl bg-pink-50 border border-pink-200 text-sm font-bold" />
+          </div>
+          <div>
+            <label class="block text-xs font-extrabold text-pink-800 mb-1">Nghĩa tiếng Anh</label>
+            <input type="text" id="formEn" placeholder="vd: apple" class="w-full px-3 py-2 rounded-xl bg-pink-50 border border-pink-200 text-sm font-semibold" />
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+          <div>
+            <label class="block text-xs font-extrabold text-pink-800 mb-1">Emoji minh họa & Phát âm</label>
+            <div class="flex gap-1.5">
+              <input type="text" id="formVisual" value="🎀" maxlength="6" class="w-14 text-center px-2 py-2 rounded-xl bg-pink-50 border border-pink-200 text-lg" />
+              <input type="text" id="formPronun" placeholder="vd: [ˈapfəl]" class="w-full px-3 py-2 rounded-xl bg-pink-50 border border-pink-200 text-xs font-bold" />
+            </div>
+          </div>
+          <div>
+            <label class="block text-xs font-extrabold text-pink-800 mb-1">Chủ đề</label>
+            <input type="text" id="formTopic" value="Từ vựng của tôi" class="w-full px-3 py-2 rounded-xl bg-pink-50 border border-pink-200 text-sm font-bold" />
+          </div>
+        </div>
+
+        <div class="space-y-2 bg-pink-50/80 p-3 rounded-2xl border border-pink-200">
+          <input type="text" id="formChunk" placeholder="Cụm giao tiếp (vd: einen Apfel essen)" class="w-full px-3 py-1.5 rounded-xl bg-white border border-pink-200 text-xs sm:text-sm font-semibold" />
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+            <input type="text" id="formExDe" placeholder="Câu ví dụ DE (vd: Der Apfel ist rot.)" class="w-full px-3 py-1.5 rounded-xl bg-white border border-pink-200 text-xs sm:text-sm font-semibold" />
+            <input type="text" id="formExVi" placeholder="Dịch câu ví dụ (Quả táo màu đỏ.)" class="w-full px-3 py-1.5 rounded-xl bg-white border border-pink-200 text-xs sm:text-sm font-semibold" />
+          </div>
+        </div>
+
+        <div class="flex justify-end gap-2 pt-1">
+          <button type="button" onclick="closeVocabModal()" class="px-4 py-2 rounded-2xl bg-pink-100 text-pink-800 text-xs sm:text-sm font-extrabold">Hủy</button>
+          <button type="submit" class="px-5 py-2 rounded-2xl bg-gradient-to-r from-[#E91E63] to-[#FF69B4] text-white text-xs sm:text-sm font-extrabold shadow-sm">🎀 Lưu từ vựng</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL 2: BULK IMPORT FROM GOOGLE SHEETS ==================== -->
+  <div id="bulkModal" class="fixed inset-0 bg-pink-950/45 backdrop-blur-xs z-50 hidden items-center justify-center p-3 sm:p-4">
+    <div class="bg-white rounded-[2rem] max-w-xl w-full p-5 sm:p-6 shadow-2xl border-4 border-pink-200 space-y-3.5">
+      <div class="flex items-center justify-between border-b border-pink-100 pb-2.5">
+        <h2 class="text-lg font-black text-pink-950">📋 Nhập nhanh hàng loạt từ Google Sheets</h2>
+        <button onclick="closeBulkModal()" class="w-8 h-8 rounded-full bg-pink-100 text-pink-700 font-black">✕</button>
+      </div>
+      <p class="text-xs font-semibold text-pink-700">
+        Copy các dòng từ Google Sheets và dán vào đây theo định dạng các cột cách nhau bởi dấu Tab hoặc dấu gạch đứng <code class="bg-pink-100 px-1 rounded">|</code>:<br/>
+        <strong>Giống | Từ vựng | Số nhiều | Tiếng Anh | Tiếng Việt | Câu ví dụ</strong>
+      </p>
+      <textarea id="bulkTextarea" rows="6" placeholder="der | Apfel | die Äpfel | apple | quả táo | Der Apfel ist rot.&#10;die | Tasche | die Taschen | bag | cái túi | Die Tasche ist rosa." class="w-full p-3 rounded-2xl bg-pink-50 border-2 border-pink-200 text-xs sm:text-sm font-semibold text-pink-950 focus:outline-none focus:ring-2 focus:ring-pink-400"></textarea>
+      <div class="flex justify-end gap-2">
+        <button onclick="closeBulkModal()" class="px-4 py-2 rounded-2xl bg-pink-100 text-pink-800 text-xs sm:text-sm font-extrabold">Hủy</button>
+        <button onclick="processBulkImport()" class="px-5 py-2 rounded-2xl bg-[#E91E63] hover:opacity-95 text-white text-xs sm:text-sm font-extrabold">🎀 Tạo hàng loạt thẻ</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL 3: HELLO KITTY BOW WARDROBE & REWARDS ==================== -->
+  <div id="rewardModal" class="fixed inset-0 bg-pink-950/45 backdrop-blur-xs z-50 hidden items-center justify-center p-3 sm:p-4">
+    <div class="bg-white rounded-[2rem] max-w-md w-full p-5 sm:p-6 shadow-2xl border-4 border-pink-200 text-center space-y-4">
+      <div class="flex items-center justify-between">
+        <span class="px-3 py-1 rounded-full bg-amber-100 text-amber-900 text-xs font-black">⭐ Điểm sao: <span id="modalStarCount">0</span></span>
+        <button onclick="closeRewardModal()" class="w-8 h-8 rounded-full bg-pink-100 text-pink-700 font-black">✕</button>
+      </div>
+
+      <div class="w-28 h-24 mx-auto" id="rewardPreviewKitty"></div>
+      <div>
+        <h2 class="text-xl font-black text-pink-950">🎀 Tủ Nơ Hello Kitty Kawaii</h2>
+        <p class="text-xs font-semibold text-pink-600 mt-0.5">Tích lũy điểm sao khi học thẻ & chơi game để mở khóa thêm màu nơ mới cho Kitty!</p>
+      </div>
+
+      <div id="bowCollectionGrid" class="grid grid-cols-2 gap-2.5 text-left"></div>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div id="toast" class="fixed bottom-5 left-1/2 -translate-x-1/2 bg-pink-800 border-2 border-pink-300 text-white text-xs sm:text-sm font-extrabold px-4 py-2.5 rounded-full shadow-lg opacity-0 pointer-events-none transition-opacity duration-300 z-50 text-center max-w-[92vw]"></div>
+
+  <script>
+    // ==================== ACCURATE HELLO KITTY SVG GENERATOR ====================
+    function getHelloKittySVG(bowColor = '#E91E63', knotColor = '#FF69B4') {
+      return `
+        <svg viewBox="0 0 130 110" class="w-full h-full overflow-visible">
+          <!-- Left Ear -->
+          <path d="M24,46 L17,12 L50,27 Z" fill="#ffffff" stroke="#2d1422" stroke-width="4.5" stroke-linejoin="round"/>
+          <!-- Right Ear (where Kitty's left-ear bow sits) -->
+          <path d="M106,46 L113,12 L80,27 Z" fill="#ffffff" stroke="#2d1422" stroke-width="4.5" stroke-linejoin="round"/>
+          <!-- Wide Horizontal Oval Head -->
+          <ellipse cx="65" cy="64" rx="48" ry="35" fill="#ffffff" stroke="#2d1422" stroke-width="4.5"/>
+          <!-- Two Vertical Black Oval Eyes -->
+          <ellipse cx="44" cy="65" rx="3.8" ry="5.2" fill="#2d1422"/>
+          <ellipse cx="86" cy="65" rx="3.8" ry="5.2" fill="#2d1422"/>
+          <!-- Horizontal Yellow Oval Nose (NO MOUTH) -->
+          <ellipse cx="65" cy="73" rx="5.2" ry="3.5" fill="#facc15" stroke="#2d1422" stroke-width="2.6"/>
+          <!-- Soft Pink Cheeks -->
+          <ellipse cx="35" cy="74" rx="5.5" ry="2.8" fill="#FFB6C1" opacity="0.85"/>
+          <ellipse cx="95" cy="74" rx="5.5" ry="2.8" fill="#FFB6C1" opacity="0.85"/>
+          <!-- 3 Whiskers Left -->
+          <line x1="6" y1="57" x2="24" y2="60" stroke="#2d1422" stroke-width="3.2" stroke-linecap="round"/>
+          <line x1="4" y1="68" x2="23" y2="68" stroke="#2d1422" stroke-width="3.2" stroke-linecap="round"/>
+          <line x1="8" y1="79" x2="25" y2="75" stroke="#2d1422" stroke-width="3.2" stroke-linecap="round"/>
+          <!-- 3 Whiskers Right -->
+          <line x1="124" y1="57" x2="106" y2="60" stroke="#2d1422" stroke-width="3.2" stroke-linecap="round"/>
+          <line x1="126" y1="68" x2="107" y2="68" stroke="#2d1422" stroke-width="3.2" stroke-linecap="round"/>
+          <line x1="122" y1="79" x2="105" y2="75" stroke="#2d1422" stroke-width="3.2" stroke-linecap="round"/>
+          <!-- 3-Piece Iconic Bow tilted on Kitty's Left Ear -->
+          <g transform="translate(95, 27) rotate(24)">
+            <ellipse cx="-12" cy="0" rx="10.5" ry="8.5" fill="${bowColor}" stroke="#2d1422" stroke-width="3.4"/>
+            <ellipse cx="12" cy="0" rx="10.5" ry="8.5" fill="${bowColor}" stroke="#2d1422" stroke-width="3.4"/>
+            <circle cx="-6" cy="0" r="2.2" fill="#2d1422"/>
+            <circle cx="6" cy="0" r="2.2" fill="#2d1422"/>
+            <circle cx="0" cy="0" r="6" fill="${knotColor}" stroke="#2d1422" stroke-width="3.4"/>
+          </g>
+        </svg>
+      `;
+    }
+
+    const KITTY_BOWS = [
+      { id: 'classic_red', name: 'Nơ Đỏ Cổ Điển', bow: '#ef4444', knot: '#f87171', cost: 0 },
+      { id: 'strawberry_pink', name: 'Nơ Hồng Dâu', bow: '#E91E63', knot: '#FF69B4', cost: 20 },
+      { id: 'lavender_purple', name: 'Nơ Tím Lavender', bow: '#a855f7', knot: '#c084fc', cost: 50 },
+      { id: 'sky_blue', name: 'Nơ Xanh Baby', bow: '#0ea5e9', knot: '#38bdf8', cost: 90 },
+      { id: 'mint_green', name: 'Nơ Bạc Hà', bow: '#10b981', knot: '#34d399', cost: 140 },
+      { id: 'royal_gold', name: 'Nơ Vàng Công Chúa', bow: '#eab308', knot: '#fde047', cost: 200 }
+    ];
+
+    // ==================== COMPLETE 40 GERMAN A1.1 VOCABULARY ITEMS ====================
+    const DEFAULT_VOCAB_DATA = [
+      { id: 1, article: "der", word: "Ball", plural: "die Bälle", en: "ball", vi: "quả bóng", pronun: "[bal]", chunk: "einen Ball spielen", exDe: "Der Ball ist rund.", exVi: "Quả bóng hình tròn.", topic: "Wörter im Alltag", visual: "⚽" },
+      { id: 2, article: "das", word: "Bett", plural: "die Betten", en: "bed", vi: "cái giường", pronun: "[bɛt]", chunk: "das Bett machen", exDe: "Das Bett ist groß.", exVi: "Cái giường thì lớn.", topic: "Lektion 4: Möbel", visual: "🛏️" },
+      { id: 3, article: "das", word: "Bild", plural: "die Bilder", en: "picture", vi: "bức tranh", pronun: "[bɪlt]", chunk: "ein Bild aufhängen", exDe: "Das Bild ist schön.", exVi: "Bức tranh thì đẹp.", topic: "Lektion 4: Möbel", visual: "🖼️" },
+      { id: 4, article: "das", word: "Doppelbett", plural: "die Doppelbetten", en: "double bed", vi: "giường đôi", pronun: "[ˈdɔpl̩ˌbɛt]", chunk: "im Doppelbett schlafen", exDe: "Wir haben ein Doppelbett.", exVi: "Chúng tôi có một cái giường đôi.", topic: "Möbel", visual: "🛌" },
+      { id: 5, article: "der", word: "Esstisch", plural: "die Esstische", en: "dining table", vi: "bàn ăn", pronun: "[ˈɛsˌtɪʃ]", chunk: "am Esstisch sitzen", exDe: "Der Esstisch ist aus Holz.", exVi: "Bàn ăn làm bằng gỗ.", topic: "Möbel", visual: "🍽️" },
+      { id: 6, article: "das", word: "Etagenbett", plural: "die Etagenbetten", en: "bunk bed", vi: "giường tầng", pronun: "[eˈtaːʒn̩ˌbɛt]", chunk: "oben im Etagenbett schlafen", exDe: "Das Etagenbett ist praktisch.", exVi: "Giường tầng thì tiện lợi.", topic: "Möbel", visual: "🪜" },
+      { id: 7, article: "das", word: "Fahrrad", plural: "die Fahrräder", en: "bicycle", vi: "xe đạp", pronun: "[ˈfaːɐ̯ˌʁaːt]", chunk: "Fahrrad fahren", exDe: "Das Fahrrad ist neu.", exVi: "Chiếc xe đạp còn mới.", topic: "Wörter im Alltag", visual: "🚲" },
+      { id: 8, article: "das", word: "Fenster", plural: "die Fenster", en: "window", vi: "cửa sổ", pronun: "[ˈfɛnstɐ]", chunk: "das Fenster öffnen", exDe: "Das Fenster ist offen.", exVi: "Cửa sổ đang mở.", topic: "Wörter im Alltag", visual: "🪟" },
+      { id: 9, article: "das", word: "Foto", plural: "die Fotos", en: "photo", vi: "bức ảnh", pronun: "[ˈfoːto]", chunk: "ein Foto machen", exDe: "Das Foto ist alt.", exVi: "Bức ảnh đã cũ.", topic: "Wörter im Alltag", visual: "📸" },
+      { id: 10, article: "die", word: "Frau", plural: "die Frauen", en: "woman", vi: "người phụ nữ", pronun: "[fʁaʊ̯]", chunk: "eine nette Frau", exDe: "Die Frau kommt aus Deutschland.", exVi: "Người phụ nữ đến từ Đức.", topic: "Wörter im Alltag", visual: "👩" },
+      { id: 11, article: "die", word: "Gitarre", plural: "die Gitarren", en: "guitar", vi: "đàn ghi-ta", pronun: "[ɡiˈtaʁə]", chunk: "Gitarre spielen", exDe: "Die Gitarre ist braun.", exVi: "Cây đàn ghi-ta màu nâu.", topic: "Wörter im Alltag", visual: "🎸" },
+      { id: 12, article: "das", word: "Haus", plural: "die Häuser", en: "house", vi: "ngôi nhà", pronun: "[haʊ̯s]", chunk: "nach Hause gehen", exDe: "Das Haus ist klein.", exVi: "Ngôi nhà thì nhỏ.", topic: "Wörter im Alltag", visual: "🏠" },
+      { id: 13, article: "der", word: "Hocker", plural: "die Hocker", en: "stool", vi: "ghế đẩu", pronun: "[ˈhɔkɐ]", chunk: "auf dem Hocker sitzen", exDe: "Der Hocker ist klein.", exVi: "Chiếc ghế đẩu thì nhỏ.", topic: "Möbel", visual: "🪵" },
+      { id: 14, article: "der", word: "Hund", plural: "die Hunde", en: "dog", vi: "con chó", pronun: "[hʊnt]", chunk: "einen Hund haben", exDe: "Der Hund ist nett.", exVi: "Con chó rất ngoan.", topic: "Wörter im Alltag", visual: "🐕" },
+      { id: 15, article: "die", word: "Katze", plural: "die Katzen", en: "cat", vi: "con mèo", pronun: "[ˈkat͡sə]", chunk: "die Katze füttern", exDe: "Die Katze schläft.", exVi: "Con mèo đang ngủ.", topic: "Wörter im Alltag", visual: "🐱" },
+      { id: 16, article: "das", word: "Kind", plural: "die Kinder", en: "child", vi: "đứa trẻ", pronun: "[kɪnt]", chunk: "ein kleines Kind", exDe: "Das Kind spielt.", exVi: "Đứa trẻ đang chơi.", topic: "Wörter im Alltag", visual: "🧒" },
+      { id: 17, article: "die", word: "Klimaanlage", plural: "die Klimaanlagen", en: "air conditioner", vi: "máy điều hòa", pronun: "[ˈkliːmaˌʔanlaːɡə]", chunk: "die Klimaanlage einschalten", exDe: "Die Klimaanlage ist an.", exVi: "Máy điều hòa đang bật.", topic: "Wörter im Alltag", visual: "❄️" },
+      { id: 18, article: "die", word: "Kommode", plural: "die Kommoden", en: "chest of drawers", vi: "tủ ngăn kéo", pronun: "[kɔˈmoːdə]", chunk: "in die Kommode legen", exDe: "Die Kommode ist weiß.", exVi: "Tủ ngăn kéo màu trắng.", topic: "Möbel", visual: "🗄️" },
+      { id: 19, article: "der", word: "Kühlschrank", plural: "die Kühlschränke", en: "refrigerator", vi: "tủ lạnh", pronun: "[ˈkyːlˌʃʁaŋk]", chunk: "in den Kühlschrank stellen", exDe: "Der Kühlschrank ist kalt.", exVi: "Tủ lạnh thì lạnh.", topic: "Lektion 4: Möbel", visual: "🧊" },
+      { id: 20, article: "die", word: "Lampe", plural: "die Lampen", en: "lamp", vi: "cái đèn", pronun: "[ˈlampə]", chunk: "die Lampe anmachen", exDe: "Die Lampe ist modern.", exVi: "Cái đèn rất hiện đại.", topic: "Lektion 4: Möbel", visual: "💡" },
+      { id: 21, article: "der", word: "Mann", plural: "die Männer", en: "man", vi: "người đàn ông", pronun: "[man]", chunk: "ein junger Mann", exDe: "Der Mann liest ein Buch.", exVi: "Người đàn ông đang đọc sách.", topic: "Wörter im Alltag", visual: "👨" },
+      { id: 22, article: "der", word: "Papierkorb", plural: "die Papierkörbe", en: "wastepaper basket", vi: "sọt rác giấy", pronun: "[paˈpiːɐ̯ˌkɔʁp]", chunk: "in den Papierkorb werfen", exDe: "Der Papierkorb steht unter dem Tisch.", exVi: "Sọt rác giấy đặt dưới bàn.", topic: "Wörter im Alltag", visual: "🗑️" },
+      { id: 23, article: "das", word: "Regal", plural: "die Regale", en: "shelf", vi: "kệ sách", pronun: "[ʁeˈɡaːl]", chunk: "ins Regal stellen", exDe: "Das Regal ist voll.", exVi: "Kệ sách đã đầy.", topic: "Lektion 4: Möbel", visual: "📚" },
+      { id: 24, article: "der", word: "Rucksack", plural: "die Rucksäcke", en: "backpack", vi: "ba lô", pronun: "[ˈʁʊkˌzak]", chunk: "den Rucksack packen", exDe: "Der Rucksack ist schwer.", exVi: "Chiếc ba lô thì nặng.", topic: "Wörter im Alltag", visual: "🎒" },
+      { id: 25, article: "der", word: "Schrank", plural: "die Schränke", en: "wardrobe / cupboard", vi: "cái tủ", pronun: "[ʃʁaŋk]", chunk: "im Schrank hängen", exDe: "Der Schrank ist groß.", exVi: "Cái tủ thì lớn.", topic: "Lektion 4: Möbel", visual: "🚪" },
+      { id: 26, article: "der", word: "Schreibtisch", plural: "die Schreibtische", en: "desk", vi: "bàn làm việc", pronun: "[ˈʃʁaɪ̯pˌtɪʃ]", chunk: "am Schreibtisch arbeiten", exDe: "Der Schreibtisch ist neu.", exVi: "Bàn làm việc còn mới.", topic: "Möbel", visual: "💻" },
+      { id: 27, article: "der", word: "Sessel", plural: "die Sessel", en: "armchair", vi: "ghế bành", pronun: "[ˈzɛsl̩]", chunk: "im Sessel sitzen", exDe: "Der Sessel ist bequem.", exVi: "Ghế bành rất êm ái.", topic: "Lektion 4: Möbel", visual: "💺" },
+      { id: 28, article: "das", word: "Sofa", plural: "die Sofas", en: "sofa", vi: "ghế sô-pha", pronun: "[ˈzoːfa]", chunk: "auf dem Sofa liegen", exDe: "Das Sofa ist blau.", exVi: "Ghế sô-pha màu xanh dương.", topic: "Lektion 4: Möbel", visual: "🛋️" },
+      { id: 29, article: "der", word: "Spiegel", plural: "die Spiegel", en: "mirror", vi: "cái gương", pronun: "[ˈʃpiːɡl̩]", chunk: "in den Spiegel schauen", exDe: "Der Spiegel ist rund.", exVi: "Cái gương hình tròn.", topic: "Lektion 4: Möbel", visual: "🪞" },
+      { id: 30, article: "die", word: "Stehlampe", plural: "die Stehlampen", en: "floor lamp", vi: "đèn cây", pronun: "[ˈʃteːˌlampə]", chunk: "neben der Stehlampe stehen", exDe: "Die Stehlampe ist hoch.", exVi: "Đèn cây thì cao.", topic: "Möbel", visual: "🪔" },
+      { id: 31, article: "der", word: "Stuhl", plural: "die Stühle", en: "chair", vi: "cái ghế", pronun: "[ʃtuːl]", chunk: "auf dem Stuhl sitzen", exDe: "Das ist ein Stuhl.", exVi: "Đây là một cái ghế.", topic: "Lektion 4: Möbel", visual: "🪑" },
+      { id: 32, article: "das", word: "Telefon", plural: "die Telefone", en: "telephone", vi: "điện thoại", pronun: "[ˈteːləfoːn]", chunk: "ans Telefon gehen", exDe: "Das Telefon klingelt.", exVi: "Điện thoại đang reo.", topic: "Wörter im Alltag", visual: "☎️" },
+      { id: 33, article: "der", word: "Teppich", plural: "die Teppiche", en: "carpet / rug", vi: "tấm thảm", pronun: "[ˈtɛpɪç]", chunk: "auf dem Teppich liegen", exDe: "Der Teppich ist weich.", exVi: "Tấm thảm rất mềm.", topic: "Lektion 4: Möbel", visual: "🧶" },
+      { id: 34, article: "der", word: "Tisch", plural: "die Tische", en: "table", vi: "cái bàn", pronun: "[tɪʃ]", chunk: "den Tisch decken", exDe: "Der Tisch ist braun.", exVi: "Cái bàn màu nâu.", topic: "Lektion 4: Möbel", visual: "🪵" },
+      { id: 35, article: "die", word: "Tür", plural: "die Türen", en: "door", vi: "cửa ra vào", pronun: "[tyːɐ̯]", chunk: "die Tür zumachen", exDe: "Die Tür ist zu.", exVi: "Cửa ra vào đang đóng.", topic: "Wörter im Alltag", visual: "🚪" },
+      { id: 36, article: "die", word: "Uhr", plural: "die Uhren", en: "clock / watch", vi: "đồng hồ", pronun: "[uːɐ̯]", chunk: "auf die Uhr schauen", exDe: "Die Uhr geht richtig.", exVi: "Đồng hồ chạy đúng giờ.", topic: "Wörter im Alltag", visual: "⏰" },
+      { id: 37, article: "der", word: "Vorhang", plural: "die Vorhänge", en: "curtain", vi: "rèm cửa", pronun: "[ˈfoːɐ̯ˌhaŋ]", chunk: "den Vorhang zuziehen", exDe: "Der Vorhang ist grau.", exVi: "Rèm cửa màu xám.", topic: "Wörter im Alltag", visual: "🪟" },
+      { id: 38, article: "die", word: "Wiege", plural: "die Wiegen", en: "cradle", vi: "cái nôi", pronun: "[ˈviːɡə]", chunk: "das Baby in die Wiege legen", exDe: "Die Wiege ist für das Baby.", exVi: "Cái nôi dành cho em bé.", topic: "Möbel", visual: "👶" },
+      { id: 39, article: "die", word: "Zeitung", plural: "die Zeitungen", en: "newspaper", vi: "tờ báo", pronun: "[ˈt͡saɪ̯tʊŋ]", chunk: "die Zeitung lesen", exDe: "Ich lese die Zeitung.", exVi: "Tôi đang đọc báo.", topic: "Wörter im Alltag", visual: "📰" },
+      { id: 40, article: "die", word: "Zigarette", plural: "die Zigaretten", en: "cigarette", vi: "điếu thuốc lá", pronun: "[t͡siɡaˈʁɛtə]", chunk: "eine Zigarette rauchen", exDe: "Die Zigarette ist ungesund.", exVi: "Điếu thuốc lá có hại cho sức khỏe.", topic: "Wörter im Alltag", visual: "🚬" }
+    ];
+
+    // Quick dictionary suggestions for Add Vocab modal
+    const MINI_AI_DICT = {
+      apfel: { article: "der", plural: "die Äpfel", en: "apple", vi: "quả táo", pronun: "[ˈapfəl]", chunk: "einen Apfel essen", exDe: "Der Apfel ist rot.", exVi: "Quả táo màu đỏ.", visual: "🍎" },
+      tasche: { article: "die", plural: "die Taschen", en: "bag", vi: "cái túi xách", pronun: "[ˈtaʃə]", chunk: "eine Tasche kaufen", exDe: "Die Tasche ist rosa.", exVi: "Cái túi màu hồng.", visual: "👜" },
+      buch: { article: "das", plural: "die Bücher", en: "book", vi: "quyển sách", pronun: "[buːx]", chunk: "ein Buch lesen", exDe: "Das Buch ist interessant.", exVi: "Quyển sách rất thú vị.", visual: "📖" },
+      auto: { article: "das", plural: "die Autos", en: "car", vi: "xe ô tô", pronun: "[ˈaʊ̯to]", chunk: "Auto fahren", exDe: "Das Auto ist schnell.", exVi: "Chiếc ô tô chạy nhanh.", visual: "🚗" },
+      wasser: { article: "das", plural: "die Wässer", en: "water", vi: "nước uống", pronun: "[ˈvasɐ]", chunk: "Wasser trinken", exDe: "Das Wasser ist kalt.", exVi: "Nước thì lạnh.", visual: "💧" },
+      kaffee: { article: "der", plural: "die Kaffees", en: "coffee", vi: "cà phê", pronun: "[ˈkafe]", chunk: "Kaffee trinken", exDe: "Der Kaffee ist heiß.", exVi: "Cà phê đang nóng.", visual: "☕" },
+      blume: { article: "die", plural: "die Blumen", en: "flower", vi: "bông hoa", pronun: "[ˈbluːmə]", chunk: "Blumen gießen", exDe: "Die Blume ist schön.", exVi: "Bông hoa thật đẹp.", visual: "🌸" }
+    };
+
+    // ==================== PERSISTENT STATE ====================
+    let customVocabList = JSON.parse(localStorage.getItem('german_a1_custom_vocab') || '[]');
+    let VOCAB_DATA = [...DEFAULT_VOCAB_DATA, ...customVocabList];
+
+    let masteredIds = JSON.parse(localStorage.getItem('german_a1_mastered') || '[]');
+    // Unify legacy mistakes into unlearnedIds so everything to review lives cleanly in one place
+    const legacyMistakes = JSON.parse(localStorage.getItem('german_a1_mistakes') || '[]');
+    let unlearnedIds = [...new Set([
+      ...JSON.parse(localStorage.getItem('german_a1_unlearned') || '[]'),
+      ...legacyMistakes
+    ])].filter(id => !masteredIds.includes(id));
+
+    let starPoints = parseInt(localStorage.getItem('german_a1_stars') || '0', 10);
+    let activeBowId = localStorage.getItem('german_a1_active_bow') || 'classic_red';
+
+    let speechRate = parseFloat(localStorage.getItem('german_a1_rate') || '0.9');
+    let voiceGender = localStorage.getItem('german_a1_voice_gender') || 'female';
+    let selectedVoiceURI = localStorage.getItem('german_a1_voice_uri') || 'auto';
+
+    // Flashcard State
+    let fcDeck = [...VOCAB_DATA];
+    let fcIndex = 0;
+    let isFlipped = false;
+    let shadowingTimers = [];
+
+    // Quiz State
+    let quizQueue = [];
+    let currentQuizItem = null;
+    let quizScore = 0;
+    let quizStreak = 0;
+    let quizAnswered = false;
+
+    // Writing State
+    let writeSubMode = 'article_noun';
+    let currentWriteItem = null;
+    let writeCorrectCount = 0;
+
+    // Speaking State
+    let currentSpeakItem = null;
+    let recognition = null;
+    let isRecording = false;
+    let latestTranscript = '';
+    let speechAutoStopTimer = null;
+    let speakPassCount = 0;
+
+    let gridGenderFilter = 'all';
+
+    // ==================== WEB AUDIO API SOUND EFFECTS ====================
+    function playFeedbackTone(type) {
+      try {
+        const AudioCtx = window.AudioContext || window.webkitAudioContext;
+        if (!AudioCtx) return;
+        const ctx = new AudioCtx();
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+
+        const now = ctx.currentTime;
+        if (type === 'success') {
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(587.33, now);
+          osc.frequency.setValueAtTime(880, now + 0.11);
+          gain.gain.setValueAtTime(0.16, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.35);
+          osc.start(now);
+          osc.stop(now + 0.36);
+        } else if (type === 'partial') {
+          osc.type = 'triangle';
+          osc.frequency.setValueAtTime(523.25, now);
+          gain.gain.setValueAtTime(0.14, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.25);
+          osc.start(now);
+          osc.stop(now + 0.26);
+        } else {
+          osc.type = 'sawtooth';
+          osc.frequency.setValueAtTime(220, now);
+          osc.frequency.linearRampToValueAtTime(175, now + 0.22);
+          gain.gain.setValueAtTime(0.1, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.24);
+          osc.start(now);
+          osc.stop(now + 0.25);
+        }
+      } catch {}
+    }
+
+    // ==================== GAMIFICATION & KITTY MASCOT ====================
+    function renderAllKittyMascots() {
+      const bowObj = KITTY_BOWS.find(b => b.id === activeBowId) || KITTY_BOWS[0];
+      const svg = getHelloKittySVG(bowObj.bow, bowObj.knot);
+      [
+        'headerKittyMascot',
+        'cardCornerKitty',
+        'modalKittyIcon',
+        'emptyKittySlot',
+        'rewardPreviewKitty',
+        'reviewKittyMascot',
+        'reviewEmptyKitty'
+      ].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.innerHTML = svg;
+      });
+    }
+
+    function addStars(amount) {
+      starPoints += amount;
+      localStorage.setItem('german_a1_stars', starPoints.toString());
+      document.getElementById('starCounter').textContent = starPoints;
+      document.getElementById('modalStarCount').textContent = starPoints;
+    }
+
+    function spawnKawaiiCelebration() {
+      const items = ['🎀', '💖', '🌸', '✨', '🍓'];
+      for (let i = 0; i < 8; i++) {
+        const el = document.createElement('div');
+        el.className = 'floating-kawaii text-2xl';
+        el.textContent = items[i % items.length];
+        el.style.left = `${18 + Math.random() * 64}vw`;
+        el.style.top = `${45 + Math.random() * 25}vh`;
+        document.body.appendChild(el);
+        setTimeout(() => el.remove(), 1200);
+      }
+    }
+
+    function openRewardModal() {
+      document.getElementById('modalStarCount').textContent = starPoints;
+      const grid = document.getElementById('bowCollectionGrid');
+      grid.innerHTML = KITTY_BOWS.map(b => {
+        const unlocked = starPoints >= b.cost;
+        const isActive = activeBowId === b.id;
+        return `
+          <button onclick="${unlocked ? `selectKittyBow('${b.id}')` : `showToast('Cần ${b.cost} ⭐ để mở khóa màu nơ này nhé!')`}"
+            class="p-2.5 rounded-2xl border-2 flex items-center gap-2.5 transition ${
+              isActive ? 'border-[#E91E63] bg-pink-100' : unlocked ? 'border-pink-200 bg-pink-50/70 hover:bg-pink-100' : 'border-slate-200 bg-slate-50 opacity-65'
+            }">
+            <div class="w-10 h-9 shrink-0">${getHelloKittySVG(b.bow, b.knot)}</div>
+            <div class="overflow-hidden">
+              <p class="text-xs font-black text-pink-950 truncate">${b.name}</p>
+              <p class="text-[11px] font-bold ${unlocked ? 'text-emerald-600' : 'text-amber-700'}">
+                ${isActive ? '✓ Đang đeo' : unlocked ? 'Chạm để đeo' : `🔒 Mở ở ${b.cost} ⭐`}
+              </p>
+            </div>
+          </button>
+        `;
+      }).join('');
+
+      const modal = document.getElementById('rewardModal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeRewardModal() {
+      const modal = document.getElementById('rewardModal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function selectKittyBow(bowId) {
+      activeBowId = bowId;
+      localStorage.setItem('german_a1_active_bow', bowId);
+      renderAllKittyMascots();
+      openRewardModal();
+      spawnKawaiiCelebration();
+      showToast("🎀 Kitty đã thay chiếc nơ mới thật xinh!");
+    }
+
+    // ==================== GERMAN SPEECH SYNTHESIS (FEMALE / MALE) ====================
+    function populateGermanVoices() {
+      if (!('speechSynthesis' in window)) return;
+      const voices = window.speechSynthesis.getVoices();
+      const deVoices = voices.filter(v => v.lang.toLowerCase().startsWith('de'));
+      const select = document.getElementById('voiceSelect');
+      if (!select) return;
+
+      const currentVal = selectedVoiceURI;
+      select.innerHTML = `<option value="auto">Tự động (${voiceGender === 'female' ? 'Nữ DE chuẩn' : 'Nam DE chuẩn'})</option>`;
+      deVoices.forEach(v => {
+        const opt = document.createElement('option');
+        opt.value = v.voiceURI;
+        opt.textContent = `${v.name} (${v.lang})`;
+        select.appendChild(opt);
+      });
+
+      if ([...select.options].some(o => o.value === currentVal)) {
+        select.value = currentVal;
+      } else {
+        select.value = 'auto';
+        selectedVoiceURI = 'auto';
+      }
+    }
+
+    function pickBestGermanVoice(deVoices) {
+      if (deVoices.length === 0) return null;
+      if (selectedVoiceURI !== 'auto') {
+        const explicit = deVoices.find(v => v.voiceURI === selectedVoiceURI);
+        if (explicit) return explicit;
+      }
+      const femaleKeys = ['katja', 'hedda', 'anna', 'petra', 'marlene', 'vicki', 'female', 'woman', 'google deutsch'];
+      const maleKeys = ['stefan', 'conrad', 'markus', 'hans', 'florian', 'kilian', 'christoph', 'male', 'man'];
+
+      if (voiceGender === 'female') {
+        return deVoices.find(v => femaleKeys.some(k => v.name.toLowerCase().includes(k))) || deVoices[0];
+      } else {
+        const match = deVoices.find(v => maleKeys.some(k => v.name.toLowerCase().includes(k)));
+        if (match) return match;
+        return deVoices.find(v => !femaleKeys.some(k => v.name.toLowerCase().includes(k))) || deVoices[0];
+      }
+    }
+
+    function speakGerman(text, customRate = null) {
+      if (!('speechSynthesis' in window)) {
+        showToast("Trình duyệt không hỗ trợ đọc âm thanh tự động.");
+        return;
+      }
+      window.speechSynthesis.cancel();
+
+      const voices = window.speechSynthesis.getVoices();
+      const deVoices = voices.filter(v => v.lang.toLowerCase().startsWith('de'));
+      const chosenVoice = pickBestGermanVoice(deVoices);
+
+      const utterance = new SpeechSynthesisUtterance(text);
+      utterance.lang = 'de-DE';
+      utterance.rate = customRate || speechRate;
+      if (chosenVoice) utterance.voice = chosenVoice;
+
+      const maleKeys = ['stefan', 'conrad', 'markus', 'hans', 'florian', 'kilian', 'christoph', 'male', 'man'];
+      const isNativeMale = chosenVoice && maleKeys.some(k => chosenVoice.name.toLowerCase().includes(k));
+      utterance.pitch = (voiceGender === 'male' && !isNativeMale) ? 0.85 : (voiceGender === 'female' ? 1.06 : 1.0);
+
+      window.speechSynthesis.speak(utterance);
+    }
+
+    if ('speechSynthesis' in window) {
+      window.speechSynthesis.onvoiceschanged = populateGermanVoices;
+    }
+
+    function setVoiceGender(gender) {
+      voiceGender = gender;
+      localStorage.setItem('german_a1_voice_gender', gender);
+      selectedVoiceURI = 'auto';
+      localStorage.setItem('german_a1_voice_uri', 'auto');
+
+      const btnF = document.getElementById('voiceGenderFemale');
+      const btnM = document.getElementById('voiceGenderMale');
+      if (gender === 'female') {
+        btnF.className = "px-2.5 py-1 rounded-lg font-extrabold transition flex items-center gap-1 bg-[#E91E63] text-white";
+        btnM.className = "px-2.5 py-1 rounded-lg font-extrabold transition flex items-center gap-1 text-pink-700 hover:bg-pink-50";
+      } else {
+        btnM.className = "px-2.5 py-1 rounded-lg font-extrabold transition flex items-center gap-1 bg-sky-500 text-white";
+        btnF.className = "px-2.5 py-1 rounded-lg font-extrabold transition flex items-center gap-1 text-pink-700 hover:bg-pink-50";
+      }
+      populateGermanVoices();
+    }
+
+    function onVoiceSelectChange() {
+      selectedVoiceURI = document.getElementById('voiceSelect').value;
+      localStorage.setItem('german_a1_voice_uri', selectedVoiceURI);
+      testCurrentVoice();
+    }
+
+    function testCurrentVoice() {
+      const sample = voiceGender === 'female'
+        ? "Hallo! Ich bin Kitty. Der Tisch, die Lampe, das Bett."
+        : "Hallo! Ich bin dein Deutschlehrer. Der Tisch, die Lampe, das Bett.";
+      speakGerman(sample);
+    }
+
+    function setSpeechRate(rate) {
+      speechRate = rate;
+      localStorage.setItem('german_a1_rate', rate.toString());
+      document.querySelectorAll('.rate-btn').forEach(btn => {
+        const r = parseFloat(btn.getAttribute('data-rate'));
+        btn.className = r === rate
+          ? "rate-btn px-2 py-1 rounded-lg font-extrabold bg-[#E91E63] text-white transition"
+          : "rate-btn px-2 py-1 rounded-lg font-extrabold text-pink-700 hover:bg-pink-50 transition";
+      });
+    }
+
+    // Shadowing Mode (Slow -> 3s Countdown -> Normal)
+    function startShadowingMode() {
+      const item = fcDeck[fcIndex];
+      if (!item) return;
+      stopShadowingMode();
+
+      const banner = document.getElementById('shadowingBanner');
+      const status = document.getElementById('shadowingStatusText');
+      banner.classList.remove('hidden');
+
+      const phrase = `${item.article} ${item.word}`;
+      status.textContent = `🐢 Bước 1/3: Nghe đọc chậm "${phrase}"...`;
+      speakGerman(phrase, 0.65);
+
+      shadowingTimers.push(setTimeout(() => {
+        status.textContent = `🗣️ Bước 2/3: Đến lượt bạn đọc to "${phrase}"! (3 giây)`;
+      }, 2200));
+
+      shadowingTimers.push(setTimeout(() => {
+        status.textContent = `✨ Bước 3/3: Nghe lại tốc độ chuẩn "${phrase}"!`;
+        speakGerman(phrase, 0.95);
+      }, 5400));
+
+      shadowingTimers.push(setTimeout(() => {
+        banner.classList.add('hidden');
+        addStars(2);
+      }, 7800));
+    }
+
+    function stopShadowingMode() {
+      shadowingTimers.forEach(t => clearTimeout(t));
+      shadowingTimers = [];
+      document.getElementById('shadowingBanner').classList.add('hidden');
+    }
+
+    // ==================== DATA SYNC, UNLEARNED & MASTERED MANAGEMENT ====================
+    function capitalizeGermanNoun(str) {
+      const trimmed = str.trim();
+      if (!trimmed) return "";
+      return trimmed.charAt(0).toUpperCase() + trimmed.slice(1);
+    }
+
+    function syncVocabData() {
+      VOCAB_DATA = [...DEFAULT_VOCAB_DATA, ...customVocabList];
+      localStorage.setItem('german_a1_custom_vocab', JSON.stringify(customVocabList));
+
+      const validIds = new Set(VOCAB_DATA.map(v => v.id));
+      masteredIds = masteredIds.filter(id => validIds.has(id));
+      unlearnedIds = unlearnedIds.filter(id => validIds.has(id));
+
+      document.getElementById('totalVocabBadge').textContent = VOCAB_DATA.length;
+      document.getElementById('masteredCounter').textContent = `${masteredIds.length}/${VOCAB_DATA.length}`;
+
+      // Update real-time Unlearned badges across header, pills, and Review Hub
+      const unlearnedCount = unlearnedIds.length;
+      const navBadge = document.getElementById('navUnlearnedBadge');
+      if (navBadge) {
+        navBadge.textContent = unlearnedCount;
+        navBadge.classList.toggle('animate-pulse', unlearnedCount > 0);
+      }
+
+      const revHeader = document.getElementById('reviewCountHeader');
+      if (revHeader) revHeader.textContent = unlearnedCount;
+      document.querySelectorAll('.reviewBtnCount').forEach(el => {
+        el.textContent = unlearnedCount;
+      });
+
+      const elAll = document.getElementById('countPillAll');
+      const elUnl = document.getElementById('countPillUnlearned');
+      const elMas = document.getElementById('countPillMastered');
+      if (elAll) elAll.textContent = VOCAB_DATA.length;
+      if (elUnl) elUnl.textContent = unlearnedCount;
+      if (elMas) elMas.textContent = masteredIds.length;
+
+      // Update Quiz & Writing source dropdown counts
+      const qFilter = document.getElementById('quizSourceFilter');
+      if (qFilter && qFilter.options.length >= 2) {
+        qFilter.options[0].textContent = `📚 Tất cả từ vựng (${VOCAB_DATA.length})`;
+        qFilter.options[1].textContent = `🎀 Chỉ từ chưa thuộc (${unlearnedCount})`;
+      }
+      const wFilter = document.getElementById('writeSourceFilter');
+      if (wFilter && wFilter.options.length >= 2) {
+        wFilter.options[0].textContent = `📚 Tất cả (${VOCAB_DATA.length})`;
+        wFilter.options[1].textContent = `🎀 Chưa thuộc (${unlearnedCount})`;
+      }
+
+      refreshFilterDropdowns();
+    }
+
+    function saveCardStatusLists() {
+      localStorage.setItem('german_a1_mastered', JSON.stringify(masteredIds));
+      localStorage.setItem('german_a1_unlearned', JSON.stringify(unlearnedIds));
+      localStorage.removeItem('german_a1_mistakes');
+      syncVocabData();
+    }
+
+    function markWordAsLearned(id, silent = false) {
+      const wasLearned = masteredIds.includes(id);
+      if (!wasLearned) masteredIds.push(id);
+      unlearnedIds = unlearnedIds.filter(i => i !== id);
+      saveCardStatusLists();
+      if (!wasLearned) {
+        addStars(3);
+        spawnKawaiiCelebration();
+      }
+      if (!silent) {
+        playFeedbackTone('success');
+        showToast("✅ Đã đánh dấu thuộc! (+3 ⭐)");
+      }
+    }
+
+    function markWordAsUnlearned(id, silent = false) {
+      masteredIds = masteredIds.filter(i => i !== id);
+      if (!unlearnedIds.includes(id)) unlearnedIds.push(id);
+      saveCardStatusLists();
+      if (!silent) {
+        playFeedbackTone('partial');
+        showToast("🎀 Đã lưu vào mục Ôn từ chưa thuộc!");
+      }
+    }
+
+    function putAllIntoUnlearned() {
+      masteredIds = [];
+      unlearnedIds = VOCAB_DATA.map(v => v.id);
+      saveCardStatusLists();
+      renderReviewTab();
+      applyFlashcardFilter();
+      renderGrid();
+      showToast(`🔄 Đã đưa toàn bộ ${unlearnedIds.length} từ vào danh sách ôn lại!`);
+    }
+
+    function toggleMasterId(id) {
+      if (masteredIds.includes(id)) {
+        markWordAsUnlearned(id);
+      } else {
+        markWordAsLearned(id);
+      }
+      renderFlashcard();
+      renderReviewTab();
+      renderGrid();
+    }
+
+    function refreshFilterDropdowns() {
+      const topics = [...new Set(VOCAB_DATA.map(v => v.topic))];
+      const fcSelect = document.getElementById('fcFilter');
+      const gridSelect = document.getElementById('gridTopicFilter');
+      const prevFc = fcSelect.value;
+      const prevGrid = gridSelect.value;
+
+      const topicOpts = topics.map(t => `<option value="${t}">Chủ đề: ${t}</option>`).join('');
+      fcSelect.innerHTML = `
+        <option value="all">📚 Tất cả từ vựng (${VOCAB_DATA.length})</option>
+        <option value="unlearned">🎀 Từ chưa thuộc (${unlearnedIds.length})</option>
+        <option value="mastered">✅ Từ đã thuộc (${masteredIds.length})</option>
+        <option value="custom">✨ Từ tôi tự thêm (${customVocabList.length})</option>
+        <option value="der">🩵 Chỉ giống đực (DER)</option>
+        <option value="die">🩷 Chỉ giống cái (DIE)</option>
+        <option value="das">💚 Chỉ giống trung (DAS)</option>
+        ${topicOpts}
+      `;
+      if ([...fcSelect.options].some(o => o.value === prevFc)) fcSelect.value = prevFc;
+
+      gridSelect.innerHTML = `
+        <option value="all">Tất cả chủ đề</option>
+        <option value="custom">✨ Từ tôi tự thêm (${customVocabList.length})</option>
+        ${topicOpts}
+      `;
+      if ([...gridSelect.options].some(o => o.value === prevGrid)) gridSelect.value = prevGrid;
+    }
+
+    // ==================== ADD / EDIT / DELETE & BULK IMPORT ====================
+    function selectFormArticle(art) {
+      document.getElementById('formArticle').value = art;
+      ['der', 'die', 'das'].forEach(a => {
+        const btn = document.getElementById(`formArt-${a}`);
+        if (a === art) {
+          btn.className = a === 'der'
+            ? "form-art-btn py-2 px-2 rounded-2xl border-2 border-sky-500 bg-sky-500 text-white font-black text-xs sm:text-sm"
+            : a === 'die'
+            ? "form-art-btn py-2 px-2 rounded-2xl border-2 border-[#E91E63] bg-[#E91E63] text-white font-black text-xs sm:text-sm"
+            : "form-art-btn py-2 px-2 rounded-2xl border-2 border-emerald-500 bg-emerald-500 text-white font-black text-xs sm:text-sm";
+        } else {
+          btn.className = "form-art-btn py-2 px-2 rounded-2xl border-2 border-pink-200 bg-pink-50 text-pink-700 font-black text-xs sm:text-sm";
+        }
+      });
+    }
+
+    function openVocabModal(editId = null) {
+      const modal = document.getElementById('vocabModal');
+      document.getElementById('vocabForm').reset();
+      document.getElementById('editVocabId').value = "";
+
+      if (editId) {
+        const item = VOCAB_DATA.find(v => v.id === editId);
+        if (item) {
+          document.getElementById('vocabModalTitle').textContent = "Chỉnh sửa từ vựng";
+          document.getElementById('editVocabId').value = item.id;
+          selectFormArticle(item.article);
+          document.getElementById('formWord').value = item.word;
+          document.getElementById('formPlural').value = item.plural;
+          document.getElementById('formVi').value = item.vi;
+          document.getElementById('formEn').value = item.en;
+          document.getElementById('formVisual').value = item.visual || "🎀";
+          document.getElementById('formPronun').value = item.pronun || "";
+          document.getElementById('formTopic').value = item.topic || "Từ vựng của tôi";
+          document.getElementById('formChunk').value = item.chunk || "";
+          document.getElementById('formExDe').value = item.exDe || "";
+          document.getElementById('formExVi').value = item.exVi || "";
+        }
+      } else {
+        document.getElementById('vocabModalTitle').textContent = "Thêm từ vựng mới";
+        selectFormArticle('der');
+        document.getElementById('formVisual').value = "🎀";
+        document.getElementById('formTopic').value = "Từ vựng của tôi";
+      }
+
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeVocabModal() {
+      const modal = document.getElementById('vocabModal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function autoFillWithAI() {
+      const rawWord = document.getElementById('formWord').value.trim().toLowerCase();
+      if (!rawWord) {
+        showToast("Bạn hãy nhập danh từ tiếng Đức trước rồi bấm Gợi ý nhé!");
+        return;
+      }
+      const capWord = capitalizeGermanNoun(rawWord);
+      document.getElementById('formWord').value = capWord;
+
+      if (MINI_AI_DICT[rawWord]) {
+        const d = MINI_AI_DICT[rawWord];
+        selectFormArticle(d.article);
+        document.getElementById('formPlural').value = d.plural;
+        document.getElementById('formEn').value = d.en;
+        document.getElementById('formVi').value = d.vi;
+        document.getElementById('formPronun').value = d.pronun;
+        document.getElementById('formChunk').value = d.chunk;
+        document.getElementById('formExDe').value = d.exDe;
+        document.getElementById('formExVi').value = d.exVi;
+        document.getElementById('formVisual').value = d.visual;
+        showToast("✨ Đã tự động điền thông tin từ vựng!");
+      } else {
+        const art = document.getElementById('formArticle').value;
+        document.getElementById('formPlural').value = rawWord.endsWith('e') ? `die ${capWord}n` : `die ${capWord}e`;
+        document.getElementById('formPronun').value = `[${rawWord}]`;
+        document.getElementById('formChunk').value = `${art} ${capWord}`;
+        document.getElementById('formExDe').value = `Das ist ${art === 'die' ? 'eine' : 'ein'} ${capWord}.`;
+        document.getElementById('formExVi').value = `Đây là một ${document.getElementById('formVi').value || capWord}.`;
+        showToast("✨ Đã gợi ý số nhiều & câu mẫu A1.1!");
+      }
+    }
+
+    function saveVocabForm(e) {
+      e.preventDefault();
+      const editId = document.getElementById('editVocabId').value;
+      const article = document.getElementById('formArticle').value;
+      const word = capitalizeGermanNoun(document.getElementById('formWord').value);
+      const plural = document.getElementById('formPlural').value.trim() || `die ${word}e`;
+      const vi = document.getElementById('formVi').value.trim();
+      const en = document.getElementById('formEn').value.trim() || word.toLowerCase();
+      const visual = document.getElementById('formVisual').value.trim() || "🎀";
+      const pronun = document.getElementById('formPronun').value.trim() || `[${word.toLowerCase()}]`;
+      const topic = document.getElementById('formTopic').value.trim() || "Từ vựng của tôi";
+      const chunk = document.getElementById('formChunk').value.trim() || `${article} ${word}`;
+      const exDe = document.getElementById('formExDe').value.trim() || `Das ist ${article === 'die' ? 'eine' : 'ein'} ${word}.`;
+      const exVi = document.getElementById('formExVi').value.trim() || `Đây là ${vi}.`;
+
+      if (editId) {
+        const numId = Number(editId);
+        const idx = customVocabList.findIndex(v => v.id === numId);
+        if (idx !== -1) {
+          customVocabList[idx] = { ...customVocabList[idx], article, word, plural, vi, en, visual, pronun, topic, chunk, exDe, exVi };
+        }
+        showToast("🎀 Đã cập nhật từ vựng!");
+      } else {
+        const newId = Date.now();
+        customVocabList.unshift({
+          id: newId,
+          isCustom: true,
+          article, word, plural, vi, en, visual, pronun, topic, chunk, exDe, exVi
+        });
+        // Newly added words automatically appear in Unlearned so user can practice them right away
+        unlearnedIds.unshift(newId);
+        saveCardStatusLists();
+        addStars(3);
+        spawnKawaiiCelebration();
+        showToast("🎀 Đã thêm từ mới thành công! (+3 ⭐)");
+      }
+
+      syncVocabData();
+      applyFlashcardFilter();
+      renderReviewTab();
+      renderGrid();
+      closeVocabModal();
+    }
+
+    function deleteCustomVocab(id) {
+      customVocabList = customVocabList.filter(v => v.id !== id);
+      masteredIds = masteredIds.filter(i => i !== id);
+      unlearnedIds = unlearnedIds.filter(i => i !== id);
+      saveCardStatusLists();
+      applyFlashcardFilter();
+      renderReviewTab();
+      renderGrid();
+      showToast("🗑️ Đã xóa từ vựng.");
+    }
+
+    function openBulkImportModal() {
+      const m = document.getElementById('bulkModal');
+      m.classList.remove('hidden');
+      m.classList.add('flex');
+    }
+    function closeBulkModal() {
+      const m = document.getElementById('bulkModal');
+      m.classList.add('hidden');
+      m.classList.remove('flex');
+    }
+    function processBulkImport() {
+      const raw = document.getElementById('bulkTextarea').value.trim();
+      if (!raw) return;
+      const lines = raw.split('\n').map(l => l.trim()).filter(Boolean);
+      let added = 0;
+
+      lines.forEach((line, idx) => {
+        const parts = line.includes('\t') ? line.split('\t') : line.split('|');
+        if (parts.length >= 2) {
+          const artCandidate = parts[0].trim().toLowerCase();
+          const article = ['der', 'die', 'das'].includes(artCandidate) ? artCandidate : 'der';
+          const word = capitalizeGermanNoun(parts[1] || '');
+          if (!word) return;
+          const plural = (parts[2] || `die ${word}e`).trim();
+          const en = (parts[3] || word.toLowerCase()).trim();
+          const vi = (parts[4] || word).trim();
+          const exDe = (parts[5] || `Das ist ${article === 'die' ? 'eine' : 'ein'} ${word}.`).trim();
+          const newId = Date.now() + idx;
+
+          customVocabList.unshift({
+            id: newId,
+            isCustom: true,
+            article, word, plural, en, vi,
+            pronun: `[${word.toLowerCase()}]`,
+            chunk: `${article} ${word}`,
+            exDe,
+            exVi: `Ví dụ cho từ ${vi}.`,
+            topic: "Từ nhập từ Sheets",
+            visual: "🎀"
+          });
+          unlearnedIds.unshift(newId);
+          added++;
+        }
+      });
+
+      if (added > 0) {
+        saveCardStatusLists();
+        applyFlashcardFilter();
+        renderReviewTab();
+        renderGrid();
+        addStars(added * 2);
+        spawnKawaiiCelebration();
+        showToast(`🎀 Đã nhập thành công ${added} từ vựng mới!`);
+        document.getElementById('bulkTextarea').value = "";
+        closeBulkModal();
+      } else {
+        showToast("Chưa nhận diện được dòng hợp lệ. Hãy kiểm tra định dạng nhé!");
+      }
+    }
+
+    function exportVocabJSON() {
+      const blob = new Blob([JSON.stringify(customVocabList, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'tu_vung_tieng_duc_kitty_a1.json';
+      a.click();
+      URL.revokeObjectURL(url);
+      showToast("📤 Đã tải file sao lưu JSON!");
+    }
+
+    function importVocabJSON(event) {
+      const file = event.target.files?.[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = (e) => {
+        try {
+          const imported = JSON.parse(e.target.result);
+          if (Array.isArray(imported)) {
+            const sanitized = imported.map((item, idx) => ({ ...item, id: item.id || Date.now() + idx, isCustom: true }));
+            customVocabList = [...sanitized, ...customVocabList];
+            syncVocabData();
+            applyFlashcardFilter();
+            renderReviewTab();
+            renderGrid();
+            showToast(`📥 Đã nhập ${sanitized.length} từ vựng!`);
+          }
+        } catch {
+          showToast("File JSON không hợp lệ.");
+        }
+      };
+      reader.readAsText(file);
+      event.target.value = "";
+    }
+
+    // ==================== NAVIGATION TABS ====================
+    function switchTab(tab) {
+      stopShadowingMode();
+      ['flashcard', 'review', 'quiz', 'writing', 'speaking', 'grid'].forEach(t => {
+        const view = document.getElementById(`view-${t}`);
+        const btn = document.getElementById(`tab-${t}`);
+        if (t === tab) {
+          view.classList.remove('hidden');
+          btn.className = "tab-btn shrink-0 px-3.5 py-2 rounded-2xl text-xs sm:text-sm font-extrabold transition flex items-center gap-1.5 bg-[#E91E63] text-white shadow-sm";
+        } else {
+          view.classList.add('hidden');
+          if (t === 'review') {
+            btn.className = "tab-btn shrink-0 px-3.5 py-2 rounded-2xl text-xs sm:text-sm font-extrabold transition flex items-center gap-1.5 bg-rose-100 text-rose-900 border border-rose-300 hover:bg-rose-200";
+          } else {
+            btn.className = "tab-btn shrink-0 px-3.5 py-2 rounded-2xl text-xs sm:text-sm font-extrabold transition flex items-center gap-1.5 bg-pink-100/85 text-pink-800 hover:bg-pink-200/80";
+          }
+        }
+      });
+
+      if (tab === 'review') renderReviewTab();
+      if (tab === 'grid') renderGrid();
+      if (tab === 'quiz' && !currentQuizItem) initQuiz();
+      if (tab === 'writing' && !currentWriteItem) loadNextWriteItem();
+      if (tab === 'speaking' && !currentSpeakItem) loadNextSpeakItem();
+    }
+
+    // ==================== TAB 2: DEDICATED "ÔN TỪ CHƯA THUỘC" HUB ====================
+    function renderReviewTab() {
+      const unlearnedItems = VOCAB_DATA.filter(v => unlearnedIds.includes(v.id));
+      const emptyEl = document.getElementById('reviewEmptyState');
+      const gridEl = document.getElementById('reviewWordsGrid');
+      const launchersEl = document.getElementById('reviewLaunchers');
+
+      document.getElementById('reviewCountHeader').textContent = unlearnedItems.length;
+      document.querySelectorAll('.reviewBtnCount').forEach(el => el.textContent = unlearnedItems.length);
+
+      if (unlearnedItems.length === 0) {
+        emptyEl.classList.remove('hidden');
+        gridEl.classList.add('hidden');
+        launchersEl.classList.add('opacity-50', 'pointer-events-none');
+        return;
+      }
+
+      emptyEl.classList.add('hidden');
+      gridEl.classList.remove('hidden');
+      launchersEl.classList.remove('opacity-50', 'pointer-events-none');
+
+      gridEl.innerHTML = unlearnedItems.map(item => {
+        const bow = item.article === 'der' ? '🩵' : item.article === 'die' ? '🩷' : '💚';
+        return `
+          <div class="theme-${item.article} gender-card rounded-3xl border-2 p-4 shadow-sm flex flex-col justify-between transition hover:shadow-md">
+            <div>
+              <div class="flex items-start justify-between gap-2">
+                <div class="flex items-center gap-2.5">
+                  <div class="w-12 h-12 rounded-2xl bg-white/95 flex items-center justify-center text-2xl shadow-2xs shrink-0">${item.visual}</div>
+                  <div>
+                    <div class="flex items-center gap-1.5 flex-wrap">
+                      <span class="gender-badge px-2 py-0.5 rounded-lg text-xs font-black uppercase">${bow} ${item.article}</span>
+                      <h3 class="text-base sm:text-lg font-black text-slate-900">${item.word}</h3>
+                    </div>
+                    <p class="text-xs font-extrabold gender-text">Pl: ${item.plural}</p>
+                    <p class="text-xs sm:text-sm font-extrabold text-slate-700 mt-0.5">${item.vi} <span class="font-semibold text-slate-400">(${item.en})</span></p>
+                  </div>
+                </div>
+
+                <button onclick="speakGerman('${item.article} ${item.word}. ${item.plural}.')" class="w-9 h-9 rounded-xl bg-white hover:bg-pink-50 border border-pink-200 flex items-center justify-center text-base shadow-2xs active:scale-90 shrink-0" title="Nghe phát âm">
+                  🔊
+                </button>
+              </div>
+
+              <div class="mt-2.5 pt-2.5 border-t border-black/5 space-y-1.5 text-xs">
+                <div class="bg-white/85 px-2.5 py-1.5 rounded-xl">
+                  <p class="font-extrabold text-slate-800">${item.exDe}</p>
+                  <p class="text-slate-500 font-semibold mt-0.5">${item.exVi}</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="mt-3 pt-2 border-t border-black/5 flex items-center justify-between gap-2">
+              <button onclick="speakGerman('${item.exDe.replace(/'/g, "\\'")}')" class="px-3 py-1.5 rounded-xl bg-white/90 hover:bg-white gender-text text-xs font-extrabold border border-black/5">
+                🔊 Nghe ví dụ
+              </button>
+              <button onclick="markLearnedFromReviewTab(${item.id})" class="px-3.5 py-1.5 rounded-xl bg-emerald-500 hover:bg-emerald-600 text-white text-xs font-black shadow-2xs transition active:scale-95">
+                ✅ Đánh dấu đã thuộc
+              </button>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function markLearnedFromReviewTab(id) {
+      markWordAsLearned(id);
+      renderReviewTab();
+      applyFlashcardFilter();
+      renderGrid();
+    }
+
+    function launchUnlearnedFlashcards() {
+      if (unlearnedIds.length === 0) {
+        showToast("🎉 Bạn không còn từ nào chưa thuộc!");
+        return;
+      }
+      switchTab('flashcard');
+      setQuickDeckMode('unlearned');
+      showToast(`🃏 Đang ôn lại ${unlearnedIds.length} từ chưa thuộc bằng Flashcard!`);
+    }
+
+    function launchUnlearnedQuiz() {
+      if (unlearnedIds.length === 0) {
+        showToast("🎉 Bạn không còn từ nào chưa thuộc!");
+        return;
+      }
+      switchTab('quiz');
+      document.getElementById('quizSourceFilter').value = 'unlearned';
+      initQuiz();
+      showToast(`🎯 Đang luyện giống riêng ${unlearnedIds.length} từ chưa thuộc!`);
+    }
+
+    function launchUnlearnedWriting() {
+      if (unlearnedIds.length === 0) {
+        showToast("🎉 Bạn không còn từ nào chưa thuộc!");
+        return;
+      }
+      switchTab('writing');
+      document.getElementById('writeSourceFilter').value = 'unlearned';
+      loadNextWriteItem();
+      showToast(`✍️ Đang luyện viết riêng ${unlearnedIds.length} từ chưa thuộc!`);
+    }
+
+    // ==================== TAB 1: FLASHCARD 3D + TINDER SWIPE ====================
+    function setQuickDeckMode(mode) {
+      document.getElementById('fcFilter').value = mode;
+      applyFlashcardFilter();
+    }
+
+    function updateDeckPillsUI(activeVal) {
+      const pAll = document.getElementById('deckPill-all');
+      const pUnl = document.getElementById('deckPill-unlearned');
+      const pMas = document.getElementById('deckPill-mastered');
+      if (!pAll) return;
+
+      pAll.className = activeVal === 'all'
+        ? "flex-1 py-2 px-2.5 rounded-2xl text-xs sm:text-sm font-black transition bg-[#E91E63] text-white shadow-2xs"
+        : "flex-1 py-2 px-2.5 rounded-2xl text-xs sm:text-sm font-black transition bg-pink-50 text-pink-800 hover:bg-pink-100 border border-pink-200";
+
+      pUnl.className = activeVal === 'unlearned'
+        ? "flex-1 py-2 px-2.5 rounded-2xl text-xs sm:text-sm font-black transition bg-rose-500 text-white shadow-2xs"
+        : "flex-1 py-2 px-2.5 rounded-2xl text-xs sm:text-sm font-black transition bg-rose-50 text-rose-700 hover:bg-rose-100 border border-rose-200";
+
+      pMas.className = activeVal === 'mastered'
+        ? "flex-1 py-2 px-2.5 rounded-2xl text-xs sm:text-sm font-black transition bg-emerald-600 text-white shadow-2xs"
+        : "flex-1 py-2 px-2.5 rounded-2xl text-xs sm:text-sm font-black transition bg-emerald-50 text-emerald-700 hover:bg-emerald-100 border border-emerald-200";
+    }
+
+    function applyFlashcardFilter() {
+      const val = document.getElementById('fcFilter').value;
+      updateDeckPillsUI(val);
+
+      if (val === 'all') fcDeck = [...VOCAB_DATA];
+      else if (val === 'unlearned') fcDeck = VOCAB_DATA.filter(i => unlearnedIds.includes(i.id));
+      else if (val === 'mastered') fcDeck = VOCAB_DATA.filter(i => masteredIds.includes(i.id));
+      else if (val === 'custom') fcDeck = VOCAB_DATA.filter(i => i.isCustom);
+      else if (['der', 'die', 'das'].includes(val)) fcDeck = VOCAB_DATA.filter(i => i.article === val);
+      else fcDeck = VOCAB_DATA.filter(i => i.topic === val);
+
+      fcIndex = 0;
+      isFlipped = false;
+      renderFlashcard();
+    }
+
+    function shuffleFlashcards() {
+      for (let i = fcDeck.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [fcDeck[i], fcDeck[j]] = [fcDeck[j], fcDeck[i]];
+      }
+      fcIndex = 0;
+      isFlipped = false;
+      renderFlashcard();
+      showToast("🎀 Đã xáo trộn bộ thẻ!");
+    }
+
+    function renderFlashcard() {
+      const stage = document.getElementById('fcStage');
+      const empty = document.getElementById('fcEmptyState');
+      const filterVal = document.getElementById('fcFilter').value;
+
+      if (fcDeck.length === 0) {
+        stage.classList.add('hidden');
+        empty.classList.remove('hidden');
+        document.getElementById('fcProgressText').textContent = '0 / 0';
+
+        if (filterVal === 'unlearned') {
+          document.getElementById('fcEmptyTitle').textContent = "🎉 Tuyệt vời! Không còn từ nào chưa thuộc!";
+          document.getElementById('fcEmptyDesc').textContent = "Bạn đã ôn xong toàn bộ danh sách Từ chưa thuộc rồi. Hãy chuyển sang 'Tất cả' để luyện thêm nhé!";
+        } else {
+          document.getElementById('fcEmptyTitle').textContent = "Chưa có từ nào trong mục lọc này!";
+          document.getElementById('fcEmptyDesc').textContent = "Bạn có thể quẹt trái các từ chưa nhớ ở danh sách chính để gom vào mục Từ chưa thuộc.";
+        }
+        return;
+      }
+
+      stage.classList.remove('hidden');
+      empty.classList.add('hidden');
+
+      if (fcIndex >= fcDeck.length) fcIndex = 0;
+      const item = fcDeck[fcIndex];
+
+      const wrapper = document.getElementById('fcSwipeWrapper');
+      wrapper.style.transition = 'none';
+      wrapper.style.transform = 'translateX(0px) rotate(0deg)';
+      wrapper.style.opacity = '1';
+      document.getElementById('stampLearned').style.opacity = '0';
+      document.getElementById('stampUnlearned').style.opacity = '0';
+
+      document.getElementById('fcInner').classList.toggle('rotate-y-180', isFlipped);
+      document.getElementById('fcProgressText').textContent = `${fcIndex + 1} / ${fcDeck.length}`;
+
+      const front = document.getElementById('fcFront');
+      const showColor = document.getElementById('hintColorToggle').checked;
+      front.className = `absolute inset-0 backface-hidden bg-white rounded-[2rem] border-4 shadow-xl shadow-pink-200/40 p-5 sm:p-6 flex flex-col justify-between transition-colors ${
+        showColor
+          ? item.article === 'der' ? 'border-sky-400' : item.article === 'die' ? 'border-[#FF69B4]' : 'border-emerald-400'
+          : 'border-pink-200'
+      }`;
+
+      document.getElementById('fcTopicFront').textContent = `🎀 ${item.topic}`;
+      document.getElementById('fcVisualFront').innerHTML = item.visual;
+      document.getElementById('fcViFront').textContent = item.vi;
+      document.getElementById('fcEnFront').textContent = item.en;
+
+      const isMastered = masteredIds.includes(item.id);
+      const isUnlearned = unlearnedIds.includes(item.id);
+      const statusBadge = document.getElementById('fcStatusBadgeFront');
+      if (isMastered) {
+        statusBadge.className = "text-xs font-extrabold px-2.5 py-1 rounded-full bg-emerald-100 text-emerald-800 border border-emerald-300";
+        statusBadge.textContent = "✅ Đã thuộc";
+      } else if (isUnlearned) {
+        statusBadge.className = "text-xs font-extrabold px-2.5 py-1 rounded-full bg-rose-100 text-rose-800 border border-rose-300";
+        statusBadge.textContent = "🎀 Chưa thuộc";
+      } else {
+        statusBadge.className = "hidden";
+      }
+
+      const back = document.getElementById('fcBack');
+      back.className = `absolute inset-0 backface-hidden rotate-y-180 rounded-[2rem] border-4 shadow-xl p-5 sm:p-6 flex flex-col justify-between gender-card theme-${item.article}`;
+
+      const bow = item.article === 'der' ? '🩵' : item.article === 'die' ? '🩷' : '💚';
+      document.getElementById('fcVisualBack').innerHTML = item.visual;
+      document.getElementById('fcArticleBack').textContent = `${bow} ${item.article}`;
+      document.getElementById('fcWordBack').textContent = item.word;
+      document.getElementById('fcPluralBack').textContent = `Số nhiều: ${item.plural}`;
+      document.getElementById('fcPronunBack').textContent = `🗣️ Phát âm: ${item.pronun || ''}`;
+      document.getElementById('fcChunkBack').textContent = item.chunk;
+      document.getElementById('fcExampleDeBack').textContent = item.exDe;
+      document.getElementById('fcExampleViBack').textContent = item.exVi;
+    }
+
+    function flipCard() {
+      isFlipped = !isFlipped;
+      document.getElementById('fcInner').classList.toggle('rotate-y-180', isFlipped);
+      if (isFlipped && fcDeck[fcIndex]) {
+        const item = fcDeck[fcIndex];
+        speakGerman(`${item.article} ${item.word}`);
+      }
+    }
+
+    function nextCard() {
+      if (!fcDeck.length) return;
+      stopShadowingMode();
+      fcIndex = (fcIndex + 1) % fcDeck.length;
+      isFlipped = false;
+      renderFlashcard();
+    }
+
+    function prevCard() {
+      if (!fcDeck.length) return;
+      stopShadowingMode();
+      fcIndex = (fcIndex - 1 + fcDeck.length) % fcDeck.length;
+      isFlipped = false;
+      renderFlashcard();
+    }
+
+    function speakCurrent(part) {
+      const item = fcDeck[fcIndex];
+      if (!item) return;
+      if (part === 'word') speakGerman(`${item.article} ${item.word}. ${item.plural}.`);
+      if (part === 'chunk') speakGerman(item.chunk);
+      if (part === 'example') speakGerman(item.exDe);
+    }
+
+    function swipeCardAction(direction) {
+      if (!fcDeck.length) return;
+      stopShadowingMode();
+
+      const item = fcDeck[fcIndex];
+      const wrapper = document.getElementById('fcSwipeWrapper');
+      const filterVal = document.getElementById('fcFilter').value;
+
+      wrapper.style.transition = 'transform 0.32s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.28s ease';
+      if (direction === 'right') {
+        document.getElementById('stampLearned').style.opacity = '1';
+        wrapper.style.transform = 'translateX(125%) rotate(18deg)';
+        wrapper.style.opacity = '0';
+        markWordAsLearned(item.id);
+      } else {
+        document.getElementById('stampUnlearned').style.opacity = '1';
+        wrapper.style.transform = 'translateX(-125%) rotate(-18deg)';
+        wrapper.style.opacity = '0';
+        markWordAsUnlearned(item.id);
+      }
+
+      setTimeout(() => {
+        isFlipped = false;
+        if (filterVal === 'unlearned' && direction === 'right') {
+          fcDeck = VOCAB_DATA.filter(i => unlearnedIds.includes(i.id));
+          if (fcDeck.length === 0) spawnKawaiiCelebration();
+          if (fcIndex >= fcDeck.length) fcIndex = 0;
+        } else if (filterVal === 'mastered' && direction === 'left') {
+          fcDeck = VOCAB_DATA.filter(i => masteredIds.includes(i.id));
+          if (fcIndex >= fcDeck.length) fcIndex = 0;
+        } else {
+          fcIndex = (fcIndex + 1) % fcDeck.length;
+        }
+        renderFlashcard();
+        renderGrid();
+      }, 280);
+    }
+
+    function setupFlashcardSwipeGestures() {
+      const wrapper = document.getElementById('fcSwipeWrapper');
+      const stampRight = document.getElementById('stampLearned');
+      const stampLeft = document.getElementById('stampUnlearned');
+
+      let startX = 0, startY = 0, currentX = 0, isDragging = false, hasMoved = false;
+
+      const onStart = (x, y) => {
+        if (!fcDeck.length) return;
+        startX = x; startY = y; currentX = 0; isDragging = true; hasMoved = false;
+        wrapper.style.transition = 'none';
+      };
+
+      const onMove = (x, y) => {
+        if (!isDragging) return;
+        const dx = x - startX;
+        const dy = y - startY;
+        if (!hasMoved && Math.abs(dy) > Math.abs(dx) && Math.abs(dy) > 10) {
+          isDragging = false;
+          return;
+        }
+        if (Math.abs(dx) > 8) hasMoved = true;
+        if (!hasMoved) return;
+
+        currentX = dx;
+        wrapper.style.transform = `translateX(${dx}px) rotate(${dx * 0.045}deg)`;
+        const ratio = Math.min(Math.abs(dx) / 95, 1);
+        if (dx > 0) {
+          stampRight.style.opacity = ratio.toString();
+          stampLeft.style.opacity = '0';
+        } else {
+          stampLeft.style.opacity = ratio.toString();
+          stampRight.style.opacity = '0';
+        }
+      };
+
+      const onEnd = () => {
+        if (!isDragging) return;
+        isDragging = false;
+        if (!hasMoved) {
+          flipCard();
+          return;
+        }
+        if (currentX > 90) swipeCardAction('right');
+        else if (currentX < -90) swipeCardAction('left');
+        else {
+          wrapper.style.transition = 'transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1)';
+          wrapper.style.transform = 'translateX(0px) rotate(0deg)';
+          stampRight.style.opacity = '0';
+          stampLeft.style.opacity = '0';
+        }
+      };
+
+      wrapper.addEventListener('touchstart', (e) => {
+        if (e.touches.length === 1) onStart(e.touches[0].clientX, e.touches[0].clientY);
+      }, { passive: true });
+      wrapper.addEventListener('touchmove', (e) => {
+        if (isDragging && e.touches.length === 1) onMove(e.touches[0].clientX, e.touches[0].clientY);
+      }, { passive: true });
+      wrapper.addEventListener('touchend', onEnd);
+
+      wrapper.addEventListener('mousedown', (e) => {
+        if (e.button === 0) onStart(e.clientX, e.clientY);
+      });
+      window.addEventListener('mousemove', (e) => {
+        if (isDragging) onMove(e.clientX, e.clientY);
+      });
+      window.addEventListener('mouseup', () => {
+        if (isDragging) onEnd();
+      });
+    }
+
+    // ==================== TAB 3: GENDER QUIZ GAME ====================
+    function initQuiz() {
+      const src = document.getElementById('quizSourceFilter').value;
+      const pool = src === 'unlearned' && unlearnedIds.length > 0
+        ? VOCAB_DATA.filter(v => unlearnedIds.includes(v.id))
+        : VOCAB_DATA;
+
+      quizQueue = [...pool].sort(() => Math.random() - 0.5);
+      quizScore = 0;
+      quizStreak = 0;
+      updateQuizScoreboard();
+      loadQuizQuestion();
+    }
+
+    function updateQuizScoreboard() {
+      document.getElementById('quizScore').textContent = quizScore;
+      document.getElementById('quizStreak').textContent = quizStreak;
+    }
+
+    function loadQuizQuestion() {
+      const src = document.getElementById('quizSourceFilter').value;
+      const pool = src === 'unlearned' && unlearnedIds.length > 0
+        ? VOCAB_DATA.filter(v => unlearnedIds.includes(v.id))
+        : VOCAB_DATA;
+
+      if (quizQueue.length === 0) {
+        quizQueue = [...pool].sort(() => Math.random() - 0.5);
+      }
+      currentQuizItem = quizQueue.pop();
+      quizAnswered = false;
+
+      const card = document.getElementById('quizCard');
+      card.className = "bg-white rounded-[2rem] border-4 border-pink-200 shadow-xl shadow-pink-200/40 p-5 sm:p-7 text-center space-y-5 transition-colors";
+
+      document.getElementById('quizTopicBadge').textContent = `🎀 ${currentQuizItem.topic}`;
+      document.getElementById('quizVisual').innerHTML = currentQuizItem.visual;
+      document.getElementById('quizBlank').textContent = "___";
+      document.getElementById('quizBlank').className = "inline-block min-w-[70px] border-b-4 border-dashed border-pink-400 text-pink-600 px-2";
+      document.getElementById('quizNoun').textContent = currentQuizItem.word;
+      document.getElementById('quizMeaning').textContent = `${currentQuizItem.vi} (${currentQuizItem.en})`;
+
+      document.getElementById('quizFeedback').classList.add('hidden');
+      document.querySelectorAll('.quiz-choice-btn').forEach(btn => btn.disabled = false);
+    }
+
+    function speakQuizWord() {
+      if (!currentQuizItem) return;
+      speakGerman(quizAnswered ? `${currentQuizItem.article} ${currentQuizItem.word}` : currentQuizItem.word);
+    }
+
+    function checkQuizAnswer(selected) {
+      if (quizAnswered || !currentQuizItem) return;
+      quizAnswered = true;
+
+      const isCorrect = selected === currentQuizItem.article;
+      const card = document.getElementById('quizCard');
+      const blank = document.getElementById('quizBlank');
+      const feedback = document.getElementById('quizFeedback');
+      const fbTitle = document.getElementById('quizFeedbackTitle');
+      const fbDetail = document.getElementById('quizFeedbackDetail');
+      const fbKitty = document.getElementById('quizFeedbackKitty');
+
+      const bowObj = KITTY_BOWS.find(b => b.id === activeBowId) || KITTY_BOWS[0];
+      fbKitty.innerHTML = getHelloKittySVG(bowObj.bow, bowObj.knot);
+
+      blank.textContent = currentQuizItem.article;
+      blank.className = `inline-block px-2.5 py-0.5 rounded-xl text-white uppercase ${
+        currentQuizItem.article === 'der' ? 'bg-sky-500' : currentQuizItem.article === 'die' ? 'bg-[#E91E63]' : 'bg-emerald-500'
+      }`;
+
+      document.querySelectorAll('.quiz-choice-btn').forEach(btn => btn.disabled = true);
+
+      if (isCorrect) {
+        quizScore += 10;
+        quizStreak += 1;
+        addStars(2);
+        // Remove from unlearned if user mastered it in Quiz
+        if (unlearnedIds.includes(currentQuizItem.id)) {
+          markWordAsLearned(currentQuizItem.id, true);
+        }
+        spawnKawaiiCelebration();
+        playFeedbackTone('success');
+        card.classList.add('border-pink-400', 'bg-pink-50/35');
+        feedback.className = "rounded-2xl p-4 text-left space-y-2 bg-pink-100 text-pink-950 border-2 border-pink-300";
+        fbTitle.textContent = "Yayyy! Đúng rồi! (+2 ⭐)";
+      } else {
+        quizStreak = 0;
+        markWordAsUnlearned(currentQuizItem.id, true);
+        playFeedbackTone('error');
+        card.classList.add('border-rose-400', 'bg-rose-50/35', 'animate-shake');
+        feedback.className = "rounded-2xl p-4 text-left space-y-2 bg-rose-100 text-rose-950 border-2 border-rose-300";
+        fbTitle.textContent = `Sai mất rồi! Đúng là "${currentQuizItem.article.toUpperCase()}" (Đã lưu vào Ôn từ chưa thuộc)`;
+      }
+
+      fbDetail.innerHTML = `
+        <strong>${currentQuizItem.article} ${currentQuizItem.word}</strong> (Số nhiều: <em>${currentQuizItem.plural}</em>)<br/>
+        Ví dụ: <em>${currentQuizItem.exDe}</em> — ${currentQuizItem.exVi}
+      `;
+
+      updateQuizScoreboard();
+      speakGerman(`${currentQuizItem.article} ${currentQuizItem.word}`);
+    }
+
+    function nextQuizQuestion() {
+      loadQuizQuestion();
+    }
+
+    // ==================== TAB 4: WRITING & SPELLING TRAINER ====================
+    function setWritingSubMode(mode) {
+      writeSubMode = mode;
+      const b1 = document.getElementById('writeModeArticleBtn');
+      const b2 = document.getElementById('writeModePluralBtn');
+      if (mode === 'article_noun') {
+        b1.className = "px-2.5 py-1.5 rounded-xl text-xs font-extrabold bg-[#E91E63] text-white transition";
+        b2.className = "px-2.5 py-1.5 rounded-xl text-xs font-extrabold text-pink-800 hover:bg-pink-200/70 transition";
+      } else {
+        b2.className = "px-2.5 py-1.5 rounded-xl text-xs font-extrabold bg-[#E91E63] text-white transition";
+        b1.className = "px-2.5 py-1.5 rounded-xl text-xs font-extrabold text-pink-800 hover:bg-pink-200/70 transition";
+      }
+      loadNextWriteItem();
+    }
+
+    function loadNextWriteItem() {
+      const src = document.getElementById('writeSourceFilter').value;
+      const pool = src === 'unlearned' && unlearnedIds.length > 0
+        ? VOCAB_DATA.filter(v => unlearnedIds.includes(v.id))
+        : VOCAB_DATA;
+
+      currentWriteItem = pool[Math.floor(Math.random() * pool.length)];
+      const input = document.getElementById('writeInput');
+      input.value = "";
+      document.getElementById('writeFeedback').classList.add('hidden');
+      document.getElementById('writeVisual').innerHTML = currentWriteItem.visual;
+
+      if (writeSubMode === 'article_noun') {
+        document.getElementById('writeInstructionBadge').textContent = "Nghe & gõ đúng: mạo từ + Danh từ viết hoa";
+        document.getElementById('writePromptTitle').textContent = currentWriteItem.vi;
+        document.getElementById('writePromptSub').textContent = currentWriteItem.en;
+        input.placeholder = "vd: der Stuhl, die Lampe, das Bett...";
+      } else {
+        document.getElementById('writeInstructionBadge').textContent = "Chuyển sang dạng Số nhiều (Plural)";
+        document.getElementById('writePromptTitle').textContent = `${currentWriteItem.article} ${currentWriteItem.word}`;
+        document.getElementById('writePromptSub').textContent = `Nghĩa: ${currentWriteItem.vi} → Gõ dạng số nhiều (die ...)`;
+        input.placeholder = "vd: die Stühle...";
+      }
+    }
+
+    function speakWriteWord() {
+      if (!currentWriteItem) return;
+      speakGerman(`${currentWriteItem.article} ${currentWriteItem.word}`);
+    }
+
+    function insertGermanChar(char) {
+      const input = document.getElementById('writeInput');
+      const start = input.selectionStart || input.value.length;
+      const end = input.selectionEnd || input.value.length;
+      input.value = input.value.slice(0, start) + char + input.value.slice(end);
+      input.focus();
+      input.setSelectionRange(start + 1, start + 1);
+    }
+
+    function revealWritingHint() {
+      if (!currentWriteItem) return;
+      const target = writeSubMode === 'article_noun'
+        ? `${currentWriteItem.article} ${currentWriteItem.word}`
+        : currentWriteItem.plural;
+      showToast(`💡 Gợi ý: Bắt đầu bằng "${target.slice(0, 6)}..." (${target.length} ký tự)`);
+    }
+
+    function checkWritingAnswer(e) {
+      e.preventDefault();
+      if (!currentWriteItem) return;
+
+      const userVal = document.getElementById('writeInput').value.trim().replace(/\s+/g, ' ');
+      if (!userVal) return;
+
+      const expected = writeSubMode === 'article_noun'
+        ? `${currentWriteItem.article} ${currentWriteItem.word}`
+        : currentWriteItem.plural;
+
+      const fb = document.getElementById('writeFeedback');
+      const title = document.getElementById('writeFeedbackTitle');
+      const detail = document.getElementById('writeFeedbackDetail');
+      fb.classList.remove('hidden');
+
+      if (userVal === expected) {
+        writeCorrectCount += 1;
+        document.getElementById('writeCorrectCount').textContent = writeCorrectCount;
+        addStars(3);
+        if (unlearnedIds.includes(currentWriteItem.id)) {
+          markWordAsLearned(currentWriteItem.id, true);
+        }
+        spawnKawaiiCelebration();
+        playFeedbackTone('success');
+        fb.className = "rounded-2xl p-4 text-left space-y-1.5 bg-emerald-100 text-emerald-950 border-2 border-emerald-300";
+        title.textContent = "🎉 Chính xác từng chữ cái & viết hoa! (+3 ⭐)";
+        detail.textContent = `Đáp án chuẩn: ${expected} (${currentWriteItem.vi})`;
+        speakGerman(expected);
+      } else if (userVal.toLowerCase() === expected.toLowerCase()) {
+        playFeedbackTone('partial');
+        fb.className = "rounded-2xl p-4 text-left space-y-1.5 bg-amber-100 text-amber-950 border-2 border-amber-300";
+        title.textContent = "⚠️ Gần đúng! Lưu ý viết HOA chữ cái đầu danh từ tiếng Đức nhé!";
+        detail.innerHTML = `Bạn gõ: <strong>${userVal}</strong> → Chuẩn phải là: <strong>${expected}</strong>`;
+        speakGerman(expected);
+      } else {
+        markWordAsUnlearned(currentWriteItem.id, true);
+        playFeedbackTone('error');
+        fb.className = "rounded-2xl p-4 text-left space-y-1.5 bg-rose-100 text-rose-950 border-2 border-rose-300";
+        title.textContent = "❌ Chưa đúng rồi (Đã lưu vào Ôn từ chưa thuộc)";
+        detail.innerHTML = `Đáp án đúng là: <strong>${expected}</strong> (Số nhiều: ${currentWriteItem.plural})`;
+        speakGerman(expected);
+      }
+    }
+
+    // ==================== TAB 5: SPEAKING PRACTICE (0-100% LEVENSHTEIN GRADING) ====================
+    function levenshteinDistance(a, b) {
+      const m = a.length, n = b.length;
+      const dp = Array.from({ length: m + 1 }, () => Array(n + 1).fill(0));
+      for (let i = 0; i <= m; i++) dp[i][0] = i;
+      for (let j = 0; j <= n; j++) dp[0][j] = j;
+      for (let i = 1; i <= m; i++) {
+        for (let j = 1; j <= n; j++) {
+          const cost = a[i - 1] === b[j - 1] ? 0 : 1;
+          dp[i][j] = Math.min(dp[i - 1][j] + 1, dp[i][j - 1] + 1, dp[i - 1][j - 1] + cost);
+        }
+      }
+      return dp[m][n];
+    }
+
+    function stringSimilarityPercent(s1, s2) {
+      const a = s1.toLowerCase().trim();
+      const b = s2.toLowerCase().trim();
+      if (!a && !b) return 100;
+      if (!a || !b) return 0;
+      const maxLen = Math.max(a.length, b.length);
+      const dist = levenshteinDistance(a, b);
+      return Math.max(0, Math.round(((maxLen - dist) / maxLen) * 100));
+    }
+
+    function loadNextSpeakItem() {
+      if (isRecording && recognition) {
+        try { recognition.abort(); } catch {}
+      }
+      clearTimeout(speechAutoStopTimer);
+      isRecording = false;
+      latestTranscript = '';
+
+      currentSpeakItem = VOCAB_DATA[Math.floor(Math.random() * VOCAB_DATA.length)];
+      document.getElementById('speakVisual').innerHTML = currentSpeakItem.visual;
+
+      const badge = document.getElementById('speakArticleBadge');
+      badge.textContent = currentSpeakItem.article;
+      badge.className = `px-3 py-1 rounded-xl text-white text-base font-black uppercase ${
+        currentSpeakItem.article === 'der' ? 'bg-sky-500' : currentSpeakItem.article === 'die' ? 'bg-[#E91E63]' : 'bg-emerald-500'
+      }`;
+
+      document.getElementById('speakWordTitle').textContent = currentSpeakItem.word;
+      document.getElementById('speakPronunText').textContent = `Phát âm: ${currentSpeakItem.pronun || ''} • ${currentSpeakItem.vi}`;
+      document.getElementById('speakResultBox').classList.add('hidden');
+      document.getElementById('speakLiveBox').classList.add('hidden');
+      resetMicButtonUI();
+    }
+
+    function resetMicButtonUI() {
+      const btn = document.getElementById('micRecordBtn');
+      const icon = document.getElementById('micBtnIcon');
+      const label = document.getElementById('micBtnLabel');
+      if (btn) btn.classList.remove('mic-recording');
+      if (icon) icon.textContent = '🎙️';
+      if (label) label.textContent = '2. Bấm để đọc to';
+    }
+
+    function speakCurrentPracticeSample() {
+      if (!currentSpeakItem) return;
+      speakGerman(`${currentSpeakItem.article} ${currentSpeakItem.word}`);
+    }
+
+    function stopAndGradeSpeech() {
+      clearTimeout(speechAutoStopTimer);
+      if (recognition && isRecording) {
+        try { recognition.stop(); } catch {}
+      }
+      isRecording = false;
+      resetMicButtonUI();
+      document.getElementById('speakLiveBox').classList.add('hidden');
+
+      if (latestTranscript.trim()) {
+        evaluateSpokenGerman(latestTranscript.trim());
+      } else {
+        showToast("🐱 Chưa nghe thấy giọng nói, bạn bấm micro và đọc to rõ hơn nhé!");
+      }
+    }
+
+    function toggleSpeechRecognition() {
+      const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
+      if (!SpeechRec) {
+        document.getElementById('speakFallbackBox').classList.remove('hidden');
+        showToast("⚠️ Trình duyệt này không hỗ trợ chấm điểm tự động. Hãy dùng chế độ tự kiểm tra bên dưới nhé!");
+        return;
+      }
+
+      if (isRecording) {
+        stopAndGradeSpeech();
+        return;
+      }
+
+      if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+
+      latestTranscript = '';
+      recognition = new SpeechRec();
+      recognition.lang = 'de-DE';
+      recognition.interimResults = true;
+      recognition.continuous = false;
+      recognition.maxAlternatives = 2;
+
+      const btn = document.getElementById('micRecordBtn');
+      const icon = document.getElementById('micBtnIcon');
+      const label = document.getElementById('micBtnLabel');
+      const liveBox = document.getElementById('speakLiveBox');
+      const liveText = document.getElementById('speakLiveTranscript');
+
+      recognition.onstart = () => {
+        isRecording = true;
+        btn.classList.add('mic-recording');
+        icon.textContent = '⏹️';
+        label.textContent = 'Đang nghe... (Bấm dừng)';
+        liveText.textContent = '...';
+        liveBox.classList.remove('hidden');
+        document.getElementById('speakResultBox').classList.add('hidden');
+
+        clearTimeout(speechAutoStopTimer);
+        speechAutoStopTimer = setTimeout(() => {
+          if (isRecording) stopAndGradeSpeech();
+        }, 4500);
+      };
+
+      recognition.onresult = (event) => {
+        let interim = '';
+        let finalStr = '';
+        for (let i = 0; i < event.results.length; i++) {
+          const piece = event.results[i][0].transcript;
+          if (event.results[i].isFinal) finalStr += piece + ' ';
+          else interim += piece;
+        }
+        const combined = (finalStr || interim).trim();
+        if (combined) {
+          latestTranscript = combined;
+          liveText.textContent = `"${combined}"`;
+        }
+        if (finalStr.trim()) {
+          clearTimeout(speechAutoStopTimer);
+          setTimeout(() => {
+            if (isRecording) stopAndGradeSpeech();
+          }, 250);
+        }
+      };
+
+      recognition.onerror = (event) => {
+        clearTimeout(speechAutoStopTimer);
+        isRecording = false;
+        resetMicButtonUI();
+        liveBox.classList.add('hidden');
+
+        if (event.error === 'not-allowed' || event.error === 'service-not-allowed') {
+          document.getElementById('speakFallbackBox').classList.remove('hidden');
+          showToast("⚠️ Quyền Micro đang bị chặn. Bạn có thể dùng chế độ tự luyện bên dưới!");
+        } else if (event.error === 'no-speech') {
+          showToast("🐱 Chưa nghe thấy âm thanh nào. Bấm micro và đọc lại nhé!");
+        } else {
+          document.getElementById('speakFallbackBox').classList.remove('hidden');
+        }
+      };
+
+      recognition.onend = () => {
+        clearTimeout(speechAutoStopTimer);
+        if (isRecording) {
+          isRecording = false;
+          resetMicButtonUI();
+          liveBox.classList.add('hidden');
+          if (latestTranscript.trim()) {
+            evaluateSpokenGerman(latestTranscript.trim());
+          }
+        }
+      };
+
+      try {
+        recognition.start();
+      } catch {
+        document.getElementById('speakFallbackBox').classList.remove('hidden');
+      }
+    }
+
+    function evaluateSpokenGerman(spoken) {
+      if (!currentSpeakItem) return;
+
+      const targetArticle = currentSpeakItem.article.toLowerCase();
+      const targetNoun = currentSpeakItem.word.toLowerCase();
+      const targetFull = `${targetArticle} ${targetNoun}`;
+
+      const cleanSpoken = spoken.toLowerCase().replace(/[.,!?;:"'„“]/g, '').trim();
+      const words = cleanSpoken.split(/\s+/);
+
+      const spokenArticle = words.find(w => ['der', 'die', 'das', 'den', 'dem', 'ein', 'eine'].includes(w)) || '';
+      const articleCorrect = spokenArticle === targetArticle;
+
+      let bestNounScore = 0;
+      let matchedNounWord = words[words.length - 1] || '';
+      words.forEach(w => {
+        const sim = stringSimilarityPercent(w, targetNoun);
+        if (sim > bestNounScore) {
+          bestNounScore = sim;
+          matchedNounWord = w;
+        }
+      });
+
+      const fullSim = stringSimilarityPercent(cleanSpoken, targetFull);
+      const weightedScore = Math.round(
+        (articleCorrect ? 35 : (spokenArticle ? 10 : 0)) + (bestNounScore * 0.65)
+      );
+      const finalScore = Math.max(fullSim, weightedScore);
+
+      const box = document.getElementById('speakResultBox');
+      const heardEl = document.getElementById('speakHeardText');
+      const scoreCircle = document.getElementById('speakScoreCircle');
+      const banner = document.getElementById('speakGradeBanner');
+      const breakdown = document.getElementById('speakWordBreakdown');
+
+      box.classList.remove('hidden');
+      heardEl.textContent = `"${spoken}"`;
+      scoreCircle.textContent = `${finalScore}%`;
+
+      if (finalScore >= 80) {
+        speakPassCount += 1;
+        document.getElementById('speakPassCount').textContent = speakPassCount;
+        addStars(4);
+        if (unlearnedIds.includes(currentSpeakItem.id)) {
+          markWordAsLearned(currentSpeakItem.id, true);
+        }
+        spawnKawaiiCelebration();
+        playFeedbackTone('success');
+        box.className = "rounded-2xl p-4 space-y-3 text-left border-2 border-emerald-400 bg-emerald-50/90";
+        scoreCircle.className = "px-3.5 py-2 rounded-2xl font-black text-lg sm:text-xl bg-emerald-500 text-white shrink-0";
+        banner.className = "px-3.5 py-2 rounded-xl text-xs sm:text-sm font-black bg-emerald-200/80 text-emerald-950";
+        banner.textContent = `🌟 ĐÚNG CHUẨN (${finalScore}%) — Phát âm tuyệt vời! (+4 ⭐)`;
+      } else if (finalScore >= 50) {
+        addStars(1);
+        markWordAsUnlearned(currentSpeakItem.id, true);
+        playFeedbackTone('partial');
+        box.className = "rounded-2xl p-4 space-y-3 text-left border-2 border-amber-400 bg-amber-50/90";
+        scoreCircle.className = "px-3.5 py-2 rounded-2xl font-black text-lg sm:text-xl bg-amber-500 text-white shrink-0";
+        banner.className = "px-3.5 py-2 rounded-xl text-xs sm:text-sm font-black bg-amber-200/80 text-amber-950";
+        banner.textContent = `✨ GẦN ĐÚNG (${finalScore}%) — Đã lưu vào Ôn từ chưa thuộc để luyện thêm! (+1 ⭐)`;
+      } else {
+        markWordAsUnlearned(currentSpeakItem.id, true);
+        playFeedbackTone('error');
+        box.className = "rounded-2xl p-4 space-y-3 text-left border-2 border-rose-400 bg-rose-50/90";
+        scoreCircle.className = "px-3.5 py-2 rounded-2xl font-black text-lg sm:text-xl bg-rose-500 text-white shrink-0";
+        banner.className = "px-3.5 py-2 rounded-xl text-xs sm:text-sm font-black bg-rose-200/80 text-rose-950";
+        banner.textContent = `🐱 CHƯA ĐÚNG (${finalScore}%) — Đã lưu vào Ôn từ chưa thuộc!`;
+      }
+
+      breakdown.innerHTML = `
+        <div class="p-2.5 rounded-xl bg-white border ${articleCorrect ? 'border-emerald-300' : 'border-rose-300'}">
+          <span class="block text-[10px] font-extrabold text-slate-400 uppercase">Mạo từ (Giống)</span>
+          <span class="font-black ${articleCorrect ? 'text-emerald-700' : 'text-rose-700'}">
+            ${articleCorrect ? `✓ ${targetArticle}` : `✗ Đọc: "${spokenArticle || 'thiếu'}" (Chuẩn: ${targetArticle})`}
+          </span>
+        </div>
+        <div class="p-2.5 rounded-xl bg-white border ${bestNounScore >= 80 ? 'border-emerald-300' : 'border-amber-300'}">
+          <span class="block text-[10px] font-extrabold text-slate-400 uppercase">Danh từ (${bestNounScore}%)</span>
+          <span class="font-black ${bestNounScore >= 80 ? 'text-emerald-700' : 'text-amber-800'}">
+            ${bestNounScore >= 80 ? `✓ ${currentSpeakItem.word}` : `~ "${matchedNounWord}" (Chuẩn: ${currentSpeakItem.word})`}
+          </span>
+        </div>
+      `;
+    }
+
+    function handleFallbackSelfGrade(passed) {
+      if (!currentSpeakItem) return;
+      if (passed) {
+        speakPassCount += 1;
+        document.getElementById('speakPassCount').textContent = speakPassCount;
+        addStars(2);
+        if (unlearnedIds.includes(currentSpeakItem.id)) {
+          markWordAsLearned(currentSpeakItem.id, true);
+        }
+        spawnKawaiiCelebration();
+        playFeedbackTone('success');
+        showToast("🎀 Giỏi lắm! (+2 ⭐) Chuyển sang từ tiếp theo!");
+        loadNextSpeakItem();
+      } else {
+        markWordAsUnlearned(currentSpeakItem.id);
+        speakCurrentPracticeSample();
+      }
+    }
+
+    // ==================== TAB 6: GRID LIST VIEW ====================
+    function setGridGender(g) {
+      gridGenderFilter = g;
+      ['all', 'der', 'die', 'das'].forEach(item => {
+        const btn = document.getElementById(`gpill-${item}`);
+        btn.classList.toggle('ring-2', item === g);
+        btn.classList.toggle('ring-[#E91E63]', item === g);
+      });
+      renderGrid();
+    }
+
+    function renderGrid() {
+      const q = document.getElementById('gridSearch').value.trim().toLowerCase();
+      const topic = document.getElementById('gridTopicFilter').value;
+      const status = document.getElementById('gridStatusFilter').value;
+      const container = document.getElementById('vocabGrid');
+
+      const filtered = VOCAB_DATA.filter(item => {
+        const matchG = gridGenderFilter === 'all' || item.article === gridGenderFilter;
+        const matchT = topic === 'all'
+          || (topic === 'custom' && item.isCustom)
+          || item.topic === topic;
+        const matchS = status === 'all'
+          || (status === 'unlearned' && unlearnedIds.includes(item.id))
+          || (status === 'mastered' && masteredIds.includes(item.id));
+        const matchQ = !q || item.word.toLowerCase().includes(q) || item.vi.toLowerCase().includes(q) || item.en.toLowerCase().includes(q);
+        return matchG && matchT && matchS && matchQ;
+      });
+
+      if (filtered.length === 0) {
+        container.innerHTML = `<div class="col-span-full text-center py-10 bg-white rounded-3xl border-2 border-pink-200 text-pink-600 font-bold">🎀 Không tìm thấy từ vựng phù hợp.</div>`;
+        return;
+      }
+
+      container.innerHTML = filtered.map(item => {
+        const isMastered = masteredIds.includes(item.id);
+        const isUnlearned = unlearnedIds.includes(item.id);
+        const bow = item.article === 'der' ? '🩵' : item.article === 'die' ? '🩷' : '💚';
+
+        return `
+          <div class="theme-${item.article} gender-card rounded-3xl border-2 p-4 shadow-sm flex flex-col justify-between transition hover:shadow-md">
+            <div>
+              <div class="flex items-start justify-between gap-2">
+                <div class="flex items-center gap-2.5">
+                  <div class="w-12 h-12 rounded-2xl bg-white/95 flex items-center justify-center text-2xl shadow-2xs shrink-0">${item.visual}</div>
+                  <div>
+                    <div class="flex items-center gap-1.5 flex-wrap">
+                      <span class="gender-badge px-2 py-0.5 rounded-lg text-xs font-black uppercase">${bow} ${item.article}</span>
+                      <h3 class="text-base sm:text-lg font-black text-slate-900">${item.word}</h3>
+                      ${isUnlearned ? `<span class="text-[10px] font-extrabold px-1.5 py-0.5 rounded bg-rose-200 text-rose-900">Chưa thuộc</span>` : ''}
+                    </div>
+                    <p class="text-xs font-extrabold gender-text">Pl: ${item.plural}</p>
+                    <p class="text-xs sm:text-sm font-extrabold text-slate-700 mt-0.5">${item.vi} <span class="font-semibold text-slate-400">(${item.en})</span></p>
+                  </div>
+                </div>
+
+                <div class="flex flex-col gap-1">
+                  <button onclick="speakGerman('${item.article} ${item.word}. ${item.plural}.')" class="w-8 h-8 rounded-xl bg-white hover:bg-pink-50 border border-pink-200 flex items-center justify-center text-sm shadow-2xs active:scale-90" title="Nghe phát âm">🔊</button>
+                  <button onclick="toggleMasterId(${item.id})" class="w-8 h-8 rounded-xl ${isMastered ? 'bg-emerald-200 border-emerald-400' : 'bg-white/85 border-pink-200'} border flex items-center justify-center text-xs" title="${isMastered ? 'Đã thuộc (Bấm để chuyển sang Chưa thuộc)' : 'Đánh dấu Đã thuộc'}">${isMastered ? '✅' : '☆'}</button>
+                </div>
+              </div>
+
+              <div class="mt-2.5 pt-2.5 border-t border-black/5 space-y-1.5 text-xs">
+                <div class="flex items-center justify-between bg-white/85 px-2.5 py-1.5 rounded-xl">
+                  <span class="font-bold text-slate-700">💬 ${item.chunk}</span>
+                  <button onclick="speakGerman('${item.chunk.replace(/'/g, "\\'")}')" class="gender-text font-extrabold ml-2">Nghe</button>
+                </div>
+                <div class="bg-white/85 px-2.5 py-1.5 rounded-xl">
+                  <div class="flex items-center justify-between">
+                    <span class="font-extrabold text-slate-800">${item.exDe}</span>
+                    <button onclick="speakGerman('${item.exDe.replace(/'/g, "\\'")}')" class="gender-text font-extrabold ml-2">Nghe</button>
+                  </div>
+                  <p class="text-slate-500 font-semibold mt-0.5">${item.exVi}</p>
+                </div>
+              </div>
+            </div>
+
+            ${item.isCustom ? `
+              <div class="mt-2.5 pt-2 border-t border-black/5 flex justify-end gap-2 text-xs">
+                <button onclick="openVocabModal(${item.id})" class="px-2.5 py-1 rounded-xl bg-white text-pink-800 font-extrabold border border-pink-200">✏️ Sửa</button>
+                <button onclick="deleteCustomVocab(${item.id})" class="px-2.5 py-1 rounded-xl bg-white text-rose-600 font-extrabold border border-rose-200">🗑️ Xóa</button>
+              </div>
+            ` : ''}
+          </div>
+        `;
+      }).join('');
+    }
+
+    // ==================== TOAST & INIT ====================
+    let toastTimer = null;
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      t.textContent = msg;
+      t.classList.remove('opacity-0');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => t.classList.add('opacity-0'), 2500);
+    }
+
+    window.onload = () => {
+      renderAllKittyMascots();
+      document.getElementById('starCounter').textContent = starPoints;
+      populateGermanVoices();
+      setVoiceGender(voiceGender);
+      setSpeechRate(speechRate);
+      saveCardStatusLists();
+      setupFlashcardSwipeGestures();
+      applyFlashcardFilter();
+      renderReviewTab();
+      renderGrid();
+    };
+  </script>
+</body>
+</html>
